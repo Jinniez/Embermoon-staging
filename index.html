@@ -7816,5 +7816,82 @@ applyFoldTexts();
 document.querySelectorAll(".langbtn").forEach(function(b){ b.addEventListener("click",function(){ setTimeout(applyFoldTexts,0); }); });
 })();
 </script>
+
+<style>
+/* ===== Design system pass 2026-12-17: Linear spacing / Perplexity hierarchy / Notion grouping =====
+   Tokens: spacing 8/16/24/40 · card radius 16 · control radius 12 · text column 640
+   One gradient primary per view; everything else outline/quiet. Content unchanged. */
+:root{
+--sp-1:8px;--sp-2:16px;--sp-3:24px;--sp-4:40px;
+--radius-card:16px;--radius-ctl:12px;--content:640px;
+--card-border:1px solid var(--line-soft);
+--card-bg:rgba(255,255,255,.5);
+}
+body{line-height:1.7}
+.wrap{padding:32px 16px 56px}
+
+/* --- Hierarchy: section titles serif, left; secondary text muted --- */
+.bz-sectitle,.recq-title{font-family:"Noto Serif SC",serif;text-align:left;color:var(--ink);letter-spacing:.04em}
+.bz-sectitle{font-size:16px;margin:0 0 var(--sp-1)}
+.recq-title{font-size:14px;margin:0 0 var(--sp-1)}
+.home-desc,.l3desc,.bz-note,.bz-hint,.spreadinfo,.mentor-aisnote,.sub-pnote,.recq-note,.guide-rec .gr-why{color:var(--ink-60);line-height:1.7}
+.bz-flabel{margin:0 0 var(--sp-1)}
+
+/* --- Notion grouping: one card language everywhere --- */
+.panel,.home-card,.mine-card,.bz-person-card,.hp-form-card,.manualcard,.ved-rem{
+border:var(--card-border);border-radius:var(--radius-card);background:var(--card-bg)}
+.panel{padding:var(--sp-3);margin-top:var(--sp-3);box-shadow:none}
+.home-card{overflow:hidden;box-shadow:none}
+.home-card:hover{border-color:var(--line-accent)}
+.home-body{padding:var(--sp-3)}
+.home-cards{gap:var(--sp-3);margin-top:var(--sp-4)}
+#homeMentor{margin-top:var(--sp-4)}
+.mine-card{padding:var(--sp-3);margin-top:var(--sp-3)}
+.bz-person-card{padding:var(--sp-2);gap:var(--sp-2)}
+.hp-form-card{padding:var(--sp-2);margin-top:var(--sp-2)}
+.ved-card{border:var(--card-border);border-radius:var(--radius-card);background:var(--card-bg);padding:var(--sp-2) var(--sp-1)}
+.manualcard{padding:var(--sp-3)}
+.focusinfo{border:var(--card-border);border-radius:var(--radius-card);background:var(--card-bg);padding:var(--sp-2)}
+
+/* --- Consistent text column --- */
+.home-cards,.guide-box,.welcome-bar,#homeMentor,.mentor-head,.recq,.sub-plans,.sub-cmp,.sub-trust{max-width:var(--content)}
+
+/* --- Buttons: one gradient primary, rest outline/quiet --- */
+.btn{border-radius:var(--radius-ctl);transition:border-color .15s ease,background .15s ease,transform .1s ease}
+.btn.primary{border-radius:var(--radius-ctl)}
+.btn:not(.primary){background:rgba(255,255,255,.55);border:1px solid var(--line-accent);color:var(--accent);text-decoration:none}
+.btn:not(.primary):hover{border-color:var(--accent)}
+.btn:focus-visible,.spreadchip:focus-visible,.bz-gbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.drawbar{gap:var(--sp-1);margin-top:var(--sp-2)}
+/* Pricing: only the recommended yearly plan keeps the gradient */
+.btn.sub-btn{background:rgba(255,255,255,.55);border:1px solid var(--line-accent);color:var(--accent);box-shadow:none}
+.sub-plan.yearly-pick .btn.sub-btn{background:var(--grad);color:var(--on-grad);border-color:transparent;box-shadow:var(--glow-shadow)}
+/* Selected states stay quiet tint, never a second gradient block */
+.spreadchip,.ved-tab,.l3nav button,.mentor-chartbtn{border-radius:var(--radius-ctl)}
+.mentor-chartbtn{padding:6px 12px}
+.ved-tab[aria-pressed="true"],.l3nav button[aria-pressed="true"],.mentor-chartbtn[aria-pressed="true"]{
+background:#e9e1fb;color:var(--accent);border-color:var(--line-accent);box-shadow:none}
+
+/* --- Inputs: one control language --- */
+.panel input[type="date"],.panel input[type="time"],.panel input[type="text"],.panel input[type="number"],
+.panel select,.panel textarea,.bz-chatbar input[type="text"]{
+border:1px solid #c9bdea;border-radius:var(--radius-ctl);background:#efe9fb;color:var(--ink)}
+.panel input:focus,.panel select:focus,.panel textarea:focus,.bz-chatbar input[type="text"]:focus{
+outline:2px solid var(--accent);outline-offset:1px;background:#f6f2fe}
+.bz-form{gap:var(--sp-2)}
+.bz-gender{border-radius:var(--radius-ctl)}
+.bz-gbtn{border-radius:var(--sp-1)}
+
+/* --- Section rhythm on the 8/16/24/40 scale --- */
+.stage{margin-top:var(--sp-4)}
+.recq{margin-top:var(--sp-4);padding-top:var(--sp-3)}
+.l3head{margin:0 0 var(--sp-3)}
+.guide-box,.welcome-bar{margin-top:var(--sp-3);padding-top:var(--sp-2)}
+.spreadbar{gap:var(--sp-1);margin-top:var(--sp-2)}
+@media (max-width:560px){
+.panel,.home-body,.mine-card{padding:var(--sp-2)}
+.home-cards{gap:var(--sp-2)}
+}
+</style>
 </body>
 </html>
