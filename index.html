@@ -6667,8 +6667,12 @@ window.__ember={enter:enterMentor,bring:bring};
 @keyframes npcFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .npc-bubble{margin-top:2px;background:rgba(255,255,255,.92);color:var(--ink);font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:14px 14px 14px 4px;box-shadow:0 3px 12px rgba(90,70,140,.18);white-space:nowrap;animation:npcFloat 3.2s ease-in-out .4s infinite}
 .guide-box.npc-panel{position:fixed;top:76px;left:14px;z-index:59;width:min(300px,calc(100vw - 28px));max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:rgba(255,252,248,.98);border:1px solid var(--line-accent);border-radius:18px;box-shadow:0 14px 40px rgba(90,70,140,.25);margin:0;padding:14px 16px;letter-spacing:0}
-.npc-panel .guide-q{font-size:14.5px;font-weight:700;color:var(--ink-60);letter-spacing:.01em}
-.npc-panel .guide-opt{font-size:13.5px;font-weight:500;color:var(--ink-60);letter-spacing:.01em;padding:8px 2px}
+.npc-panel{line-height:1.4}
+.npc-panel .guide-q{font-size:14.5px;font-weight:700;color:var(--ink-60);letter-spacing:.01em;line-height:1.4;margin:0 0 6px}
+.npc-panel .guide-opts{gap:0}
+.npc-panel .guide-opt{font-size:13.5px;font-weight:500;color:var(--ink-60);letter-spacing:.01em;padding:7px 2px;line-height:1.4}
+.npc-panel .guide-wiz{margin-top:10px}
+.npc-panel .welcome-bar p{line-height:1.45}
 .npc-panel .guide-btns .btn{font-size:13.5px;padding:10px 0}
 .npc-panel .gr-tool{font-size:16px;font-weight:700}
 .npc-wing-l{transform-origin:30px 34px;animation:npcFlapL .9s ease-in-out infinite}
