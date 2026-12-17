@@ -278,6 +278,18 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .hp-form-card .bz-form{gap:14px}
 .hp-form-card .drawbar{margin-top:16px}
 .hp-form-card .bz-hint{margin-top:10px}
+/* 我的页概览卡片：每区一张卡，标题左对齐，只有一个渐变主按钮 */
+.mine-card{border:1px solid var(--line-soft);border-radius:16px;background:rgba(255,255,255,.42);padding:22px 20px;margin-top:22px;text-align:left}
+.mine-card .bz-sectitle{text-align:left;font-size:17px;margin-top:0!important;margin-bottom:8px}
+.mine-card .bz-note,.mine-card .mine-email{text-align:left}
+.mine-card .drawbar{margin-top:16px}
+.mine-card .btn:not(.primary){background:rgba(255,255,255,.55);border:1px solid var(--line-accent);color:var(--accent)}
+#mineAiBox{margin-top:14px}
+#mineAiTitle{display:none}
+#mineAiLeft{display:inline-block;margin:0;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.65);border:1px solid var(--line-soft);font-size:12.5px;color:var(--ink-60);text-align:left}
+#mineMemBox .bz-note{margin-top:4px}
+#mineMemClearRow .btn{flex:none;padding:0 22px;height:42px;font-size:13.5px;color:var(--ink-60)}
+@media (max-width:480px){.mine-card{padding:18px 16px;margin-top:18px}}
 .drawbar .btn.primary{flex:1.6 1 0}
 @media (max-width:480px){.bz-person-card{padding:14px 12px 2px}.bz-hp-row{gap:12px}.bz-hp-card{padding:2px 12px}}
 .bz-ai{max-width:600px;margin:28px auto 0;padding-top:22px;border-top:1px solid var(--line-accent);text-align:center}
@@ -1397,7 +1409,7 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 </div>
 <div id="mineMain" hidden>
 <p class="mine-email" id="mineEmailLine"></p>
-<div id="mineMentorBox">
+<div id="mineMentorBox" class="mine-card">
 <p class="bz-sectitle" id="mineMentorTitle" style="margin-top:18px">导师</p>
 <p class="mine-email" id="mineMentorDesc">Ember 记得你的盘和你说过的事。</p>
 <div class="drawbar"><button class="btn primary" id="mineMentorBtn" type="button">继续和导师聊</button></div>
@@ -6141,8 +6153,8 @@ var panel=$("mpanel-overview");
 if(!panel){ if(mineCur) setTimeout(renderMineMemories,600); return; }
 var box=$("mineMemBox");
 if(!box){
-box=document.createElement("div"); box.id="mineMemBox";
-var h=document.createElement("p"); h.className="bz-sectitle"; h.id="mineMemTitle"; h.style.marginTop="18px"; box.appendChild(h);
+box=document.createElement("div"); box.id="mineMemBox"; box.className="mine-card";
+var h=document.createElement("p"); h.className="bz-sectitle"; h.id="mineMemTitle"; box.appendChild(h);
 var hint=document.createElement("p"); hint.className="bz-note"; hint.id="mineMemHint"; box.appendChild(hint);
 var list=document.createElement("div"); list.id="mineMemList"; box.appendChild(list);
 var crow=document.createElement("div"); crow.className="drawbar"; crow.id="mineMemClearRow"; crow.hidden=true;
@@ -6152,7 +6164,7 @@ panel.appendChild(box);
 }
 var t=UMT();
 var title=$("mineMemTitle"); if(title) title.textContent=t.mineMemTitle;
-var hintEl=$("mineMemHint"); if(hintEl) hintEl.textContent=t.mineMemHint||"";
+var hintEl=$("mineMemHint"); if(hintEl){ hintEl.textContent=t.mineMemHint||""; hintEl.hidden=!(mineMemState==="ok"&&mineMemories.length); }
 var list=$("mineMemList"); if(!list) return;
 list.innerHTML="";
 var clearRow=$("mineMemClearRow"), clearBtn=$("mineMemClearBtn");
@@ -7611,8 +7623,8 @@ bar.appendChild(b);
 main.classList.add("has-tabs");
 function mv(el,panel){ if(el) panels[panel].appendChild(el); }
 /* 概览：导师入口 + 今日句数 + 最近 3 条 + 去排盘 */
-mv($("mineMentorBox"),"overview"); mv($("mineAiBox"),"overview");
-var rec=document.createElement("div"); rec.innerHTML='<p class="bz-sectitle" id="ovRecentTitle" style="margin-top:18px"></p><div id="ovRecent"></div><div class="drawbar"><button class="btn primary" id="ovGoChart" type="button"></button></div>';
+mv($("mineMentorBox"),"overview"); var _mb=$("mineMentorBox"),_ai=$("mineAiBox"); if(_mb&&_ai) _mb.appendChild(_ai); else mv(_ai,"overview");
+var rec=document.createElement("div"); rec.className="mine-card"; rec.id="ovRecentBox"; rec.innerHTML='<p class="bz-sectitle" id="ovRecentTitle"></p><div id="ovRecent"></div><div class="drawbar"><button class="btn" id="ovGoChart" type="button"></button></div>';
 panels.overview.appendChild(rec);
 $("ovGoChart").addEventListener("click",function(){ try{ setMode("home"); }catch(e){} window.scrollTo({top:0,behavior:"smooth"}); });
 /* 命盘档案：筛选 + 列表 + 详情 */
