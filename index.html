@@ -6845,7 +6845,7 @@ npc.innerHTML='<img class="npc-body" src="data:image/png;base64,iVBORw0KGgoAAAAN
 document.body.appendChild(npc);
 try{ if(!LS("embermoon_seen")){ var nb=$("npcBubble"); if(nb) nb.textContent=(lang()==="zh"?"不知道选哪个？问我":(lang()==="es"?"¿No sabes por dónde empezar?":"Not sure where to start?")); } }catch(e){}
 document.addEventListener("click",function(e){ if(!box.hidden&&!box.contains(e.target)&&!npc.contains(e.target)) box.hidden=true; });
-npc.addEventListener("click",function(e){ e.stopPropagation(); box.hidden=!box.hidden; var nb=$("npcBubble"); if(nb) nb.textContent="…"; if(!box.hidden) renderGuideTexts(); });
+npc.addEventListener("click",function(e){ e.stopPropagation(); box.hidden=!box.hidden; var nb=$("npcBubble"); if(nb) nb.textContent="…"; if(!box.hidden){ $("guideStart").hidden=false; $("welcomeBar").hidden=true; $("guideRedo").hidden=true; $("guideWiz").hidden=true; renderGuideTexts(); } });
 var picks=document.createElement("div"); picks.className="learn-picks"; picks.id="learnPicks";
 picks.innerHTML='<p id="lpTitle"></p><div class="lp-row"><button type="button" class="lp-btn" data-learn="tarot"></button><button type="button" class="lp-btn" data-learn="bazi"></button><button type="button" class="lp-btn" data-learn="vedic"></button></div>';
 home.appendChild(picks);
