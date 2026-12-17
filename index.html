@@ -158,10 +158,10 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .langbtn:active{transform:scale(.97)}
 .langbtn[aria-pressed="true"]{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 /* 页脚：只留一句 slogan，衬线小字居中收尾 */
-.sloganbar{margin-top:44px;padding-top:20px;border-top:1px solid var(--line-soft);text-align:center}
+.sloganbar{margin-top:68px;padding-top:34px;padding-bottom:10px;border-top:1px solid var(--line-soft);text-align:center}
 .slogan{margin:0;font-family:"Cormorant Garamond","Noto Serif SC",serif;font-weight:600;font-size:16px;letter-spacing:.12em;color:var(--accent)}
 /* 页脚法务入口：隐私政策 / 使用条款 / 娱乐免责声明——低调文字链，与 slogan 同区收尾 */
-.legal-links{margin-top:13px;display:flex;justify-content:center;flex-wrap:wrap}
+.legal-links{margin-top:22px;display:flex;justify-content:center;flex-wrap:wrap}
 .legal-link{border:0;background:transparent;color:var(--ink-60);font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:.06em;padding:4px 13px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .legal-link + .legal-link{border-left:1px solid var(--line-soft)}
 .legal-link:hover{color:var(--accent)}
@@ -421,19 +421,20 @@ textarea{border-radius:2px;background:rgba(255,255,255,.35)}
 .home-link{display:block;width:100%;max-width:640px;margin:14px auto 0;background:none;border:0;border-bottom:1px solid var(--line-soft);color:var(--accent);font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.05em;padding:0 2px 8px;text-align:left;cursor:pointer}
 .home-intro{font-size:14.5px;color:var(--ink-60);line-height:1.7;text-align:center;max-width:560px;margin:20px auto 0}
 .home-intro2{font-size:14.5px;color:var(--ink);line-height:1.7;text-align:center;max-width:560px;margin:10px auto 0}
-.home-cards{display:flex;flex-direction:column;gap:18px;max-width:640px;margin:18px auto 0}
+.home-cards{display:flex;flex-direction:column;gap:30px;max-width:640px;margin:28px auto 0}
+#homeMentor{max-width:640px;margin:34px auto 0}
 .home-card{display:block;width:100%;padding:0;text-align:left;border:1px solid var(--line-accent);border-radius:3px;background:var(--surface);color:var(--ink);font-family:inherit;cursor:pointer;overflow:hidden}
 .home-card:active{transform:scale(.995)}
 .home-card:hover{border-color:var(--accent)}
 .home-media{display:block;height:158px;overflow:hidden}
 .home-media img{width:100%;height:100%;object-fit:cover;object-position:center 38%;display:block}
-.home-body{display:block;padding:15px 18px 17px}
+.home-body{display:block;padding:22px 24px 24px}
 .home-top{display:flex;align-items:baseline;gap:10px}
 .home-zh{font-family:"Noto Serif SC",serif;font-weight:900;font-size:24px;color:var(--ink);line-height:1.25}
 .home-en{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--accent)}
-.home-desc{display:block;font-size:14px;line-height:1.65;color:var(--ink-60);margin-top:6px}
-.home-inside{display:block;font-size:12.5px;font-weight:700;letter-spacing:.05em;color:var(--accent);margin-top:10px}
-.home-go{display:block;font-size:13.5px;font-weight:700;color:var(--ink);margin-top:11px}
+.home-desc{display:block;font-size:14px;line-height:1.85;color:var(--ink-60);margin-top:10px}
+.home-inside{display:block;font-size:12.5px;font-weight:700;letter-spacing:.05em;color:var(--accent);margin-top:15px;line-height:1.7}
+.home-go{display:block;font-size:13.5px;font-weight:700;color:var(--ink);margin-top:17px}
 .group-title{font-family:"Noto Serif SC",serif;font-size:23px;font-weight:900;letter-spacing:.14em;text-indent:.14em;margin:16px 0 0;text-align:center}
 .group-desc{font-size:13.5px;color:var(--ink-60);line-height:1.65;text-align:center;max-width:560px;margin:8px auto 0}
 #groupCats{max-width:600px;margin:0 auto}
@@ -446,7 +447,7 @@ textarea{border-radius:2px;background:rgba(255,255,255,.35)}
 .ved-rem-list{list-style:none;margin:8px 0 0;padding:0}
 .ved-rem-list li{font-size:13.5px;line-height:1.65;padding:5px 0;border-top:1px dashed var(--line-soft)}
 .ved-rem-list b{color:var(--accent);margin-right:8px;font-size:12px;letter-spacing:.06em;white-space:nowrap}
-@media (max-width:560px){.home-media{height:132px}.home-zh{font-size:21px}.home-body{padding:13px 14px 15px}}
+@media (max-width:560px){.home-media{height:132px}.home-zh{font-size:21px}.home-body{padding:18px 18px 20px}.home-cards{gap:24px}#homeMentor{margin-top:28px}}
 /* ===== 顶部导航 =====
    旧的三栏大框导航（.mainnav）与单独的「← 首页」链从此永久隐藏——
    它们的按钮仍留在 DOM 里供内部跳转调用（手册文章、分组卡片靠程序点击），不再露面 */
@@ -7354,10 +7355,6 @@ window.__ember={enter:enterMentor,bring:bring};
 .guide-banner{max-width:640px;margin:12px auto 0;border-top:1px solid var(--line-accent);padding-top:10px;font-size:13.5px;color:var(--ink-60);text-align:center}
 .guide-banner b{color:var(--accent)}
 .guide-banner .gb-sub{display:block;font-size:12.5px;margin-top:2px}
-.learn-picks{max-width:640px;margin:18px auto 0;border-top:1px solid var(--line-soft);padding-top:12px}
-.learn-picks p{font-family:"Noto Serif SC",serif;font-weight:700;font-size:13px;color:var(--accent);letter-spacing:.08em;margin:0 0 6px;text-align:center}
-.learn-picks .lp-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.lp-btn{border:0;background:transparent;color:var(--ink);font-family:inherit;font-size:13.5px;font-weight:700;padding:6px 10px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .mine-tabs{display:flex;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-bottom:1px solid var(--line-accent);margin-top:6px}
 .mine-tabs::-webkit-scrollbar{display:none}
 .mtab{flex:0 0 auto;border:0;background:transparent;color:var(--ink-60);font-family:inherit;font-size:14px;font-weight:700;padding:9px 14px;cursor:pointer;white-space:nowrap}
@@ -7495,10 +7492,6 @@ document.body.appendChild(npc);
 try{ if(!LS("embermoon_seen")){ var nb=$("npcBubble"); if(nb) nb.textContent=(lang()==="zh"?"不知道选哪个？问我":(lang()==="es"?"¿No sabes por dónde empezar?":"Not sure where to start?")); } }catch(e){}
 document.addEventListener("click",function(e){ if(!box.hidden&&!box.contains(e.target)&&!npc.contains(e.target)) box.hidden=true; });
 npc.addEventListener("click",function(e){ e.stopPropagation(); box.hidden=!box.hidden; var nb=$("npcBubble"); if(nb) nb.textContent="…"; if(!box.hidden){ $("guideStart").hidden=false; $("welcomeBar").hidden=true; $("guideRedo").hidden=true; $("guideWiz").hidden=true; renderGuideTexts(); } });
-var picks=document.createElement("div"); picks.className="learn-picks"; picks.id="learnPicks";
-picks.innerHTML='<p id="lpTitle"></p><div class="lp-row"><button type="button" class="lp-btn" data-learn="tarot"></button><button type="button" class="lp-btn" data-learn="bazi"></button><button type="button" class="lp-btn" data-learn="vedic"></button></div>';
-home.appendChild(picks);
-picks.querySelectorAll(".lp-btn").forEach(function(b){ b.addEventListener("click",function(){ try{ setMode("learn"); openLearnArticle(b.getAttribute("data-learn")); }catch(e){} }); });
 $("btnHelp").addEventListener("click",function(){ track("click_help_me_choose"); $("guideStart").hidden=true; $("guideWiz").hidden=false; $("gwStep1").hidden=false; $("gwStep2").hidden=true; $("gwRec").hidden=true; renderGuideTexts(); });
 $("btnSelf").addEventListener("click",function(){ track("click_chat_ember"); box.hidden=true; try{ setMode("mentor"); }catch(e){} window.scrollTo({top:0,behavior:"smooth"}); });
 $("guideRedo").addEventListener("click",function(){ $("guideStart").hidden=false; $("welcomeBar").hidden=true; $("guideRedo").hidden=true; $("guideWiz").hidden=false; $("gwStep1").hidden=false; $("gwStep2").hidden=true; $("gwRec").hidden=true; renderGuideTexts(); });
@@ -7514,8 +7507,6 @@ $("btnHelp").textContent=T.help; $("btnSelf").textContent=T.self; $("guideRedo")
 $("wbText").textContent=T.welcome; $("wbCont").textContent=T.cont; $("wbNew").textContent=T.newChart;
 var l=quotaLeft(); $("wbLeft").textContent=l<0?"":(l>0?T.left(l):T.leftNone);
 $("gwQ1").textContent=T.q1; $("gwQ2").textContent=T.q2; $("gwGo").textContent=T.goBtn; $("gwSwap").textContent=T.swap;
-var lp=$("lpTitle"); if(lp) lp.textContent=T.picksTitle;
-document.querySelectorAll("#learnPicks .lp-btn").forEach(function(b,i){ b.textContent=T.toolNames[["tarot","bazi","vedic"][i]]+" · "+(lang()==="zh"?"新手篇":(lang()==="es"?"Para empezar":"Beginner's chapter")); });
 var o1=$("gwOpts1"); o1.innerHTML="";
 T.intents.forEach(function(p){ var b=document.createElement("button"); b.type="button"; b.className="guide-opt"; b.innerHTML=""; var s=document.createElement("span"); s.textContent=p[1]; b.appendChild(s); var ar=document.createElement("span"); ar.className="gs-arrow"; ar.textContent="›"; b.appendChild(ar); b.addEventListener("click",function(){ pickIntent(p[0]); }); o1.appendChild(b); });
 var o2=$("gwOpts2"); o2.innerHTML="";
