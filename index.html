@@ -7834,17 +7834,24 @@ body{line-height:1.7}
 .bz-sectitle,.recq-title{font-family:"Noto Serif SC",serif;text-align:left;color:var(--ink);letter-spacing:.04em}
 .bz-sectitle{font-size:16px;margin:0 0 var(--sp-1)}
 .recq-title{font-size:14px;margin:0 0 var(--sp-1)}
-.home-desc,.l3desc,.bz-note,.bz-hint,.spreadinfo,.mentor-aisnote,.sub-pnote,.recq-note,.guide-rec .gr-why{color:var(--ink-60);line-height:1.7}
+.l3desc,.bz-note,.bz-hint,.spreadinfo,.mentor-aisnote,.sub-pnote,.recq-note,.guide-rec .gr-why{color:var(--ink-60);line-height:1.7}
 .bz-flabel{margin:0 0 var(--sp-1)}
+.home-card .home-desc{line-height:1.85}
+#homeMentor .home-desc{line-height:1.7}
 
 /* --- Notion grouping: one card language everywhere --- */
-.panel,.home-card,.mine-card,.bz-person-card,.hp-form-card,.manualcard,.ved-rem{
+.panel,#homeMentor,.mine-card,.bz-person-card,.hp-form-card,.manualcard,.ved-rem{
 border:var(--card-border);border-radius:var(--radius-card);background:var(--card-bg)}
 .panel{padding:var(--sp-3);margin-top:var(--sp-3);box-shadow:none}
-.home-card{overflow:hidden;box-shadow:none}
-.home-card:hover{border-color:var(--line-accent)}
-.home-body{padding:var(--sp-3)}
-.home-cards{gap:var(--sp-3);margin-top:var(--sp-4)}
+/* Homepage revert 2026-12-17: system entries back to previous no-frame
+   image style (transparent, hairline under); mentor keeps card+hierarchy */
+.home-cards .home-card{border:0;border-bottom:1px solid var(--line-soft);background:transparent;box-shadow:none;overflow:hidden}
+.home-cards .home-card:hover{border-color:var(--line-soft)}
+.home-cards .home-body{padding:14px 2px 16px}
+.home-cards{gap:30px;margin-top:28px}
+#homeMentor{overflow:hidden;box-shadow:none}
+#homeMentor:hover{border-color:var(--line-accent)}
+#homeMentor .home-body{padding:var(--sp-3)}
 #homeMentor{margin-top:var(--sp-4)}
 .mine-card{padding:var(--sp-3);margin-top:var(--sp-3)}
 .bz-person-card{padding:var(--sp-2);gap:var(--sp-2)}
@@ -7889,8 +7896,9 @@ outline:2px solid var(--accent);outline-offset:1px;background:#f6f2fe}
 .guide-box,.welcome-bar{margin-top:var(--sp-3);padding-top:var(--sp-2)}
 .spreadbar{gap:var(--sp-1);margin-top:var(--sp-2)}
 @media (max-width:560px){
-.panel,.home-body,.mine-card{padding:var(--sp-2)}
-.home-cards{gap:var(--sp-2)}
+.panel,.mine-card{padding:var(--sp-2)}
+#homeMentor .home-body{padding:20px}
+.home-cards{gap:24px}
 }
 </style>
 
