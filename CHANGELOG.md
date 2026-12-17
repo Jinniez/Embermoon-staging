@@ -14,3 +14,4 @@
 - 首页漏斗：已做后按 Jinnie 要求回退，未上线
 - 进行中：Ember 后端升级包（提示词/few-shot/精度标记/记忆可删/付费墙展示/输入折叠）
 - Ember升级包：后端提示词重写（体系边界/结论分条追问/三组few-shot/精度降级/边界）、前端payload精度+锚点、记忆可删、付费墙展示、输入折叠；修meihua/bagua别名。后端需粘贴worker.js生效。
+- Logo：Jinnie 选定渐变月牙，嵌 favicon + apple-touch-icon
