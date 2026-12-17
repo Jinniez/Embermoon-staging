@@ -6156,7 +6156,7 @@ en:{pageTitle:"Ember · EMBERMOON Mentor",name:"Ember · EMBERMOON Mentor",aiNot
 homeZh:"Meet your mentor",homeEn:"MEET YOUR MENTOR",homeDesc:"Ember is EMBERMOON's AI mentor — it remembers your charts and what you have told it. Ask right below any result, or keep talking on the mentor page — Ember sees every chart you cast.",homeGo:"Meet Ember →",
 mineTitle:"Mentor",mineDesc:"Ember remembers your charts and what you have shared.",mineBtn:"Continue with Ember",
 arcTitle:"You, as Ember sees you",arcBirth:"Birth details",arcCharts:"Saved charts",arcFacts:"Things you have told Ember",arcNoBirth:"No birth details saved yet — add them once under “My” and charts will fill them in automatically.",arcNoCharts:"No saved charts yet. Charts you cast are saved here automatically.",arcNoFacts:"Nothing yet. What you share here will be kept in this section.",del:"Delete",
-nowChart:function(n){return "Discussing: your "+n+" chart";},noChart:"No chart attached yet — cast a chart first and tap “Bring to Ember”, and Ember will read it before you talk.",chartSoft:"If you want to go deeper on something specific, bring me a chart and I'll read it in its own system.",switchHint:"Switch the chart under discussion:",
+nowChart:function(n){return "Discussing: your "+n+" chart";},noChart:"No chart yet — cast one first, and Ember will read it with you.",chartSoft:"If you want to go deeper on something specific, bring me a chart and I'll read it in its own system.",switchHint:"Switch the chart under discussion:",
 ph:"Ask anything — just type…",send:"Send",thinking:"Replying…",wait:"Still replying — this one is slow. Hang on a little longer…",
 left:function(n){return n+"/5 messages left today";},leftNone:"That is all for today — we continue after midnight.",premiumLeft:"Member · unlimited mentor messages",
 limitMem:function(m){return "Ember still remembers what you said last time — “"+m+"”. Let us pause here today and continue after midnight. As a member, Ember can keep talking with you and keeps what you share in your long-term archive.";},
@@ -6644,8 +6644,7 @@ setMode=function(mode){
 _prevSetMode(mode);
 var ms=$("mentorSec"); if(ms) ms.hidden=(mode!=="mentor");
 if(mode==="mentor"){
-$("pageTitle").hidden=false;
-$("pageTitle").textContent=T().pageTitle;
+$("pageTitle").hidden=true;
 ["tnavHome","tnavDong","tnavXi","tnavYin","tnavLearn","tnavMine"].forEach(function(id){ var e=$(id); if(e) e.setAttribute("aria-pressed","false"); });
 renderMentor();
 }
