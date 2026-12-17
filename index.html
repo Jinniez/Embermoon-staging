@@ -8063,5 +8063,194 @@ var iv=setInterval(function(){
 },250);
 })();
 </script>
+<!-- EMBER-FAIRY-TESTS: mini tests in fairy panel (self-contained; delete block to roll back) -->
+<style>
+.ft-entry{width:100%;background:none;border:none;border-top:1px dashed var(--line-accent,#d8c9ee);color:var(--ink-60,#6f6488);font-size:13px;padding:10px 0 2px;cursor:pointer;font-family:inherit}
+.ft-entry:hover{color:var(--accent,#7c5cbf)}
+.ft-q{font-family:"Noto Serif SC",serif;font-size:15px;font-weight:800;color:var(--ink,#352b4d);margin:4px 0 8px;line-height:1.4}
+.ft-opts{display:flex;flex-direction:column}
+.ft-opt{background:none;border:none;border-bottom:1px dashed rgba(160,140,200,.25);text-align:left;font-size:13.5px;color:var(--ink-60,#6f6488);padding:10px 2px;cursor:pointer;font-family:inherit;line-height:1.45}
+.ft-opt:hover{color:var(--accent,#7c5cbf)}
+.ft-res{font-size:14px;line-height:1.65;color:var(--ink,#352b4d);margin:6px 0 12px}
+.ft-card{font-family:"Noto Serif SC",serif;font-size:20px;font-weight:800;text-align:center;color:var(--ink,#352b4d);margin:10px 0 4px}
+.ft-sub{text-align:center;font-size:12.5px;color:var(--ink-60,#6f6488);margin:0 0 12px}
+.ft-btns{display:flex;flex-direction:column;gap:8px}
+.ft-btns .btn{font-size:13.5px;padding:10px 0}
+.ft-again{background:none;border:none;color:var(--ink-60,#6f6488);font-size:12.5px;padding:6px;cursor:pointer;font-family:inherit}
+.ft-again:hover{color:var(--accent,#7c5cbf)}
+@media (prefers-reduced-motion:reduce){.ft-opt,.ft-entry{transition:none}}
+</style>
+<script>
+(function(){
+"use strict";
+var reduced=false; try{reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+function L(){try{return (typeof lang==="function"?lang():(window.LANG||"zh"));}catch(e){return "zh";}}
+function pick(o){var l=L();return o[l]||o.en||o.zh;}
+var T={
+ entry:{zh:"✦ 今日小测",en:"✦ Today's mini test",es:"✦ Mini test de hoy"},
+ choose:{zh:"玩哪个？",en:"Which one?",es:"¿Cuál jugamos?"},
+ state:{zh:"今日状态小测 · 三道题",en:"Today's state · 3 questions",es:"Tu estado hoy · 3 preguntas"},
+ elem:{zh:"五行性格小测 · 五道题",en:"Five Elements personality · 5 questions",es:"Personalidad de los Cinco Elementos · 5 preguntas"},
+ daily:{zh:"日签 · 抽一张牌",en:"Daily card · draw one",es:"Carta del día · roba una"},
+ again:{zh:"再测一次",en:"Test again",es:"Otra vez"},
+ back:{zh:"← 换一个小测",en:"← Another test",es:"← Otro test"},
+ goTarot:{zh:"去塔罗抽完整的",en:"Full tarot draw",es:"Tirada completa de tarot"},
+ goBazi:{zh:"去排八字看你的五行",en:"Cast your BaZi chart",es:"Levanta tu carta BaZi"},
+ dailySub:{zh:"今天的牌，先收好",en:"Your card for today",es:"Tu carta de hoy"},
+ upright:{zh:"正位",en:"Upright",es:"Derecha"},rev:{zh:"逆位",en:"Reversed",es:"Invertida"}
+};
+var SQ=[
+ {q:{zh:"今天的精力怎么样？",en:"How is your energy today?",es:"¿Cómo está tu energía hoy?"},o:[
+  ["low",{zh:"有点累，想躺平",en:"Tired, want to rest",es:"Cansada, quiero descansar"}],
+  ["ok",{zh:"还行，正常运转",en:"Okay, running normally",es:"Bien, ritmo normal"}],
+  ["full",{zh:"满格，想搞事情",en:"Full charge, ready to move",es:"A tope, con ganas de actuar"}]]},
+ {q:{zh:"心情更像哪种？",en:"Your mood is more like…",es:"Tu ánimo se parece a…"},o:[
+  ["anxious",{zh:"有点焦虑，心里有事",en:"A bit anxious, something on my mind",es:"Algo ansiosa, con algo en mente"}],
+  ["calm",{zh:"平静，没什么波澜",en:"Calm, no big waves",es:"Tranquila, sin olas"}],
+  ["curious",{zh:"好奇，想探索点新的",en:"Curious, want something new",es:"Curiosa, quiero algo nuevo"}]]},
+ {q:{zh:"最想推进哪件事？",en:"What do you most want to move forward?",es:"¿Qué quieres impulsar más?"},o:[
+  ["love",{zh:"感情 / 和某个人",en:"Love / someone specific",es:"Amor / alguien en concreto"}],
+  ["work",{zh:"工作 / 一个决定",en:"Work / a decision",es:"Trabajo / una decisión"}],
+  ["self",{zh:"我自己 / 状态调整",en:"Myself / getting back in balance",es:"Yo misma / recuperar equilibrio"}]]}
+];
+function stateResult(a){
+ var e=a[0],m=a[1],g=a[2];
+ if(g==="love")return{line:pick({zh:"心里装着一个人，今天适合看清你们的互动节奏，而不是猜。",en:"Someone is on your mind — today is for seeing your dynamic clearly, not guessing.",es:"Alguien ocupa tu mente: hoy toca ver la dinámica con claridad, no adivinar."}),tool:"western",sub:"synastry",btn:pick({zh:"去看合盘",en:"Open synastry",es:"Ver la sinastría"})};
+ if(m==="anxious"||g==="work")return{line:pick({zh:"心里有事悬着，先把问题问具体，答案才落得下来。",en:"Something is hanging — make the question specific and the answer can land.",es:"Algo está en el aire: concreta la pregunta y la respuesta aterriza."}),tool:"tarot",btn:pick({zh:"去抽塔罗问这件事",en:"Ask tarot about it",es:"Preguntar al tarot"})};
+ if(e==="low")return{line:pick({zh:"今天电量低，先补觉和吃饭，盘可以明天看，Ember 陪你聊聊也行。",en:"Low battery today — sleep and food first; charts can wait, or just talk with Ember.",es:"Batería baja: duerme y come primero; o habla con Ember."}),tool:"mentor",btn:pick({zh:"和 Ember 聊聊",en:"Chat with Ember",es:"Hablar con Ember"})};
+ if(m==="curious")return{line:pick({zh:"好奇心在线，今天适合从一张本命盘重新认识自己。",en:"Curiosity is on — a natal chart is a good way to meet yourself again today.",es:"Curiosidad activa: una carta natal para reencontrarte hoy."}),tool:"western",sub:"natal",btn:pick({zh:"去看本命盘",en:"Open natal chart",es:"Ver carta natal"})};
+ return{line:pick({zh:"状态平稳，今天适合看一段时间的大节奏。",en:"Steady state — a good day to look at the bigger rhythm of this period.",es:"Estado estable: buen día para ver el ritmo grande de esta etapa."}),tool:"western",sub:"transit",btn:pick({zh:"去看行运",en:"Open transits",es:"Ver tránsitos"})};
+}
+var EQ=[
+ {q:{zh:"周末你最想怎么过？",en:"Your ideal weekend?",es:"¿Tu fin de semana ideal?"},o:[
+  ["wood",{zh:"去大自然走走，呼吸新鲜空气",en:"Nature walk, fresh air",es:"Naturaleza y aire fresco"}],
+  ["fire",{zh:"和朋友聚会，热闹一下",en:"Party with friends",es:"Fiesta con amigos"}],
+  ["earth",{zh:"在家做饭，慢慢整理房间",en:"Cook at home, tidy slowly",es:"Cocinar en casa, ordenar sin prisa"}],
+  ["metal",{zh:"一个人看展 / 听音乐会",en:"Exhibition or concert, solo",es:"Exposición o concierto, en solitario"}],
+  ["water",{zh:"泡澡看书，什么都不想",en:"Bath and a book, mind off",es:"Baño y libro, mente en blanco"}]]},
+ {q:{zh:"朋友眼中的你是？",en:"Friends see you as…",es:"Tus amigos te ven como…"},o:[
+  ["wood",{zh:"有想法，总在生长",en:"Full of ideas, always growing",es:"Con ideas, siempre creciendo"}],
+  ["fire",{zh:"热情，感染力强",en:"Warm and contagious",es:"Cálida y contagiosa"}],
+  ["earth",{zh:"靠谱，踏实安心",en:"Reliable and grounding",es:"Fiable, da seguridad"}],
+  ["metal",{zh:"清醒，有品味有原则",en:"Clear-eyed, principled, good taste",es:"Lúcida, con principios y gusto"}],
+  ["water",{zh:"温柔，懂人心思",en:"Gentle, reads people well",es:"Dulce, lee a las personas"}]]},
+ {q:{zh:"遇到压力你会？",en:"Under pressure you…",es:"Bajo presión tú…"},o:[
+  ["wood",{zh:"想办法突破，越挫越勇",en:"Push through, grow from it",es:"Buscas salida y creces"}],
+  ["fire",{zh:"先爆发一下，再冷静",en:"Vent first, calm later",es:"Explotas primero, calma después"}],
+  ["earth",{zh:"稳住，按部就班解决",en:"Stay steady, step by step",es:"Firme, paso a paso"}],
+  ["metal",{zh:"切断干扰，专注处理",en:"Cut distractions, focus",es:"Cortas distracciones y te enfocas"}],
+  ["water",{zh:"先躲一躲，想通了再出来",en:"Retreat, think, return",es:"Te retiras, piensas y vuelves"}]]},
+ {q:{zh:"你最看重什么？",en:"What do you value most?",es:"¿Qué valoras más?"},o:[
+  ["wood",{zh:"成长和自由",en:"Growth and freedom",es:"Crecimiento y libertad"}],
+  ["fire",{zh:"被看见、被喜欢",en:"Being seen and loved",es:"Ser vista y querida"}],
+  ["earth",{zh:"安稳和踏实感",en:"Stability and security",es:"Estabilidad y seguridad"}],
+  ["metal",{zh:"品质和边界感",en:"Quality and boundaries",es:"Calidad y límites"}],
+  ["water",{zh:"理解和连接感",en:"Understanding and connection",es:"Comprensión y conexión"}]]},
+ {q:{zh:"选一种天气：",en:"Pick a weather:",es:"Elige un clima:"},o:[
+  ["wood",{zh:"春天的微风",en:"Spring breeze",es:"Brisa de primavera"}],
+  ["fire",{zh:"夏日的晴空",en:"Summer sunshine",es:"Sol de verano"}],
+  ["earth",{zh:"秋天的午后",en:"Autumn afternoon",es:"Tarde de otoño"}],
+  ["metal",{zh:"冬日的清晨",en:"Crisp winter morning",es:"Mañana clara de invierno"}],
+  ["water",{zh:"雨后的夜晚",en:"Night after rain",es:"Noche después de la lluvia"}]]}
+];
+var ELEM={
+ wood:{name:{zh:"木",en:"Wood",es:"Madera"},line:{zh:"你像树：向上生长，有想法有方向，怕被困住。给自己空间，你会长得很快。",en:"You are Wood: growing upward, full of direction, allergic to being boxed in. Give yourself room and you grow fast.",es:"Eres Madera: creces hacia arriba, con dirección, sin soportar jaulas. Con espacio, creces rápido."}},
+ fire:{name:{zh:"火",en:"Fire",es:"Fuego"},line:{zh:"你像火：有光有热，感染力强，怕被冷落。你的能量需要出口，也需要被珍惜。",en:"You are Fire: bright and warm, contagious, afraid of being overlooked. Your energy needs an outlet — and appreciation.",es:"Eres Fuego: luz y calor, contagiosa, temes pasar desapercibida. Tu energía necesita salida y aprecio."}},
+ earth:{name:{zh:"土",en:"Earth",es:"Tierra"},line:{zh:"你像土：稳、能承载，别人靠你安心。你也要记得，土也需要被滋养。",en:"You are Earth: steady,承载 others find rest in you. Remember, earth also needs nourishing.",es:"Eres Tierra: firme, los demás descansan en ti. Recuerda: la tierra también necesita nutrirse."}},
+ metal:{name:{zh:"金",en:"Metal",es:"Metal"},line:{zh:"你像金：清醒锋利，有品味有边界。你的标准是礼物，不是负担。",en:"You are Metal: clear and sharp, taste and boundaries. Your standards are a gift, not a burden.",es:"Eres Metal: lúcida y afilada, gusto y límites. Tus estándares son un don, no una carga."}},
+ water:{name:{zh:"水",en:"Water",es:"Agua"},line:{zh:"你像水：柔软有方向，懂人心思。水不争，但水能到任何地方。",en:"You are Water: soft with direction, you read hearts. Water does not compete, yet it reaches everywhere.",es:"Eres Agua: suave con dirección, lees corazones. El agua no compite, pero llega a todas partes."}}
+};
+ELEM.earth.line.en="You are Earth: steady and grounding, others rest in you. Remember, earth also needs nourishing.";
+var MAJOR=[["愚者","The Fool","El Loco"],["魔术师","The Magician","El Mago"],["女祭司","The High Priestess","La Sacerdotisa"],["皇后","The Empress","La Emperatriz"],["皇帝","The Emperor","El Emperador"],["教皇","The Hierophant","El Hierofante"],["恋人","The Lovers","Los Enamorados"],["战车","The Chariot","El Carro"],["力量","Strength","La Fuerza"],["隐士","The Hermit","El Ermitaño"],["命运之轮","Wheel of Fortune","La Rueda de la Fortuna"],["正义","Justice","La Justicia"],["倒吊人","The Hanged Man","El Colgado"],["死神","Death","La Muerte"],["节制","Temperance","La Templanza"],["恶魔","The Devil","El Diablo"],["塔","The Tower","La Torre"],["星星","The Star","La Estrella"],["月亮","The Moon","La Luna"],["太阳","The Sun","El Sol"],["审判","Judgement","El Juicio"],["世界","The World","El Mundo"]];
+function sparkle(){
+ if(reduced)return; var sp=document.getElementById("npcSprite"); if(!sp)return;
+ var r=sp.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ for(var i=0;i<12;i++){var el=document.createElement("span");el.className="npc-spark";el.textContent=i%3?"✦":"✧";
+  var a=Math.random()*Math.PI*2,d=34+Math.random()*46;
+  el.style.left=cx+"px";el.style.top=cy+"px";
+  el.style.setProperty("--dx",Math.cos(a)*d+"px");el.style.setProperty("--dy",(Math.sin(a)*d-26)+"px");
+  el.style.color=["#b07cc6","#f2a65a","#7cc793","#93bde8"][i%4];
+  document.body.appendChild(el);(function(e){setTimeout(function(){e.remove();},950);})(el);}
+}
+function go(tool,sub){
+ var box=document.getElementById("guideBox"); if(box)box.hidden=true;
+ try{ if(tool==="mentor"){setMode("mentor");} else if(typeof gotoTool==="function"){gotoTool(tool,sub||undefined);} else {setMode(tool);} }catch(e){}
+ window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+}
+var panel=null,entryBtn=null;
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function show(html){panel.innerHTML="";panel.hidden=false;
+ var gs=document.getElementById("guideStart");if(gs)gs.hidden=true;
+ var gw=document.getElementById("guideWiz");if(gw)gw.hidden=true;
+ if(html)panel.appendChild(html);}
+function backBtn(){var b=el("button","ft-again",pick(T.back));b.type="button";b.addEventListener("click",showChoose);return b;}
+function showChoose(){
+ var w=el("div");w.appendChild(el("p","ft-q",pick(T.choose)));
+ var opts=el("div","ft-opts");
+ [["state",T.state,showState],["elem",T.elem,showElem],["daily",T.daily,showDaily]].forEach(function(r){
+  var b=el("button","ft-opt",pick(r[1]));b.type="button";b.addEventListener("click",r[2]);opts.appendChild(b);});
+ w.appendChild(opts);show(w);
+}
+function quiz(questions,onDone){
+ var idx=0,answers=[];
+ function step(){
+  var w=el("div");w.appendChild(el("p","ft-q",pick(questions[idx].q)));
+  var opts=el("div","ft-opts");
+  questions[idx].o.forEach(function(o){
+   var b=el("button","ft-opt",pick(o[1]));b.type="button";
+   b.addEventListener("click",function(){answers.push(o[0]);idx++;if(idx<questions.length)step();else onDone(answers);});
+   opts.appendChild(b);});
+  w.appendChild(opts);w.appendChild(backBtn());show(w);
+ }
+ step();
+}
+function resultView(line,btnText,fn,againFn){
+ var w=el("div");w.appendChild(el("p","ft-res",line));
+ var btns=el("div","ft-btns");
+ var go1=el("button","btn primary",btnText);go1.type="button";go1.addEventListener("click",fn);btns.appendChild(go1);
+ w.appendChild(btns);
+ var ag=el("button","ft-again",pick(T.again));ag.type="button";ag.addEventListener("click",againFn);w.appendChild(ag);
+ w.appendChild(backBtn());show(w);sparkle();
+}
+function showState(){quiz(SQ,function(a){var r=stateResult(a);resultView(r.line,r.btn,function(){go(r.tool,r.sub);},showState);});}
+function showElem(){quiz(EQ,function(a){
+ var count={},best="wood",bn=-1;
+ a.forEach(function(k){count[k]=(count[k]||0)+1;});
+ ["wood","fire","earth","metal","water"].forEach(function(k){if((count[k]||0)>bn){bn=count[k]||0;best=k;}});
+ var e=ELEM[best];
+ resultView(pick(e.name)+" · "+pick(e.line),pick(T.goBazi),function(){go("bazi");},showElem);
+});}
+function showDaily(){
+ var d=new Date(),seed=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();
+ var idx=seed%MAJOR.length, rev=(seed>>3)%4===0;
+ var card=MAJOR[idx], li=L()==="zh"?0:(L()==="es"?2:1);
+ var w=el("div");
+ w.appendChild(el("p","ft-card","✦ "+card[li]+" ✦"));
+ w.appendChild(el("p","ft-sub",pick(rev?T.rev:T.upright)+" · "+pick(T.dailySub)));
+ var btns=el("div","ft-btns");
+ var b=el("button","btn primary",pick(T.goTarot));b.type="button";
+ b.addEventListener("click",function(){go("tarot");});btns.appendChild(b);
+ w.appendChild(btns);w.appendChild(backBtn());show(w);sparkle();
+}
+function resetPanel(){if(panel)panel.hidden=true;}
+function init(){
+ var box=document.getElementById("guideBox"),gs=document.getElementById("guideStart"),sp=document.getElementById("npcSprite");
+ if(!box||!gs||!sp)return false;
+ if(document.getElementById("ftEntry"))return true;
+ entryBtn=el("button","ft-entry",pick(T.entry));entryBtn.type="button";entryBtn.id="ftEntry";
+ entryBtn.addEventListener("click",function(e){e.stopPropagation();showChoose();});
+ gs.appendChild(entryBtn);
+ panel=el("div");panel.id="ftPanel";panel.hidden=true;box.appendChild(panel);
+ sp.addEventListener("click",function(){setTimeout(function(){
+   if(!box.hidden){resetPanel();entryBtn.textContent=pick(T.entry);}
+ },0);});
+ var help=document.getElementById("btnHelp"),self=document.getElementById("btnSelf");
+ if(help)help.addEventListener("click",resetPanel);
+ if(self)self.addEventListener("click",resetPanel);
+ return true;
+}
+var tries=0,iv=setInterval(function(){tries++;if(init()||tries>40)clearInterval(iv);},250);
+})();
+</script>
 </body>
 </html>
