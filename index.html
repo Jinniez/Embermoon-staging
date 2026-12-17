@@ -6889,6 +6889,7 @@ function refreshHomeMode(){
 if(!$("guideStart")) return;
 var wiz=$("guideWiz");
 if(wiz&&!wiz.hidden) return;
+var gb=$("guideBox"); if(gb&&!gb.hidden) return;
 if(homeReturning===null){ homeReturning=!!LS("embermoon_guided")||isLoggedIn(); LS("embermoon_seen","1"); }
 var returning=homeReturning||!!LS("embermoon_guided")||isLoggedIn();
 if(returning){ $("guideStart").hidden=true; $("welcomeBar").hidden=false; $("guideRedo").hidden=false; var l=quotaLeft(); $("wbLeft").textContent=l<0?"":(l>0?t().left(l):t().leftNone); }
