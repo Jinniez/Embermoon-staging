@@ -8241,6 +8241,9 @@ function init(){
  entryBtn.addEventListener("click",function(e){e.stopPropagation();showChoose();});
  gs.appendChild(entryBtn);
  panel=el("div");panel.id="ftPanel";panel.hidden=true;box.appendChild(panel);
+ /* show() 重写面板会摘掉被点按钮，冒泡到 document 时 box.contains(target)=false，
+    被外点关闭误判。面板内点击一律截停。 */
+ panel.addEventListener("click",function(e){e.stopPropagation();});
  sp.addEventListener("click",function(){setTimeout(function(){
    if(!box.hidden){resetPanel();entryBtn.textContent=pick(T.entry);}
  },0);});
