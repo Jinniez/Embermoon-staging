@@ -79,7 +79,7 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .btn{flex:1 1 0;height:48px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;font-size:15px;font-weight:700;letter-spacing:.08em;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center}
 .btn.primary{background:var(--grad);color:var(--on-grad);border-color:transparent;box-shadow:var(--glow-shadow)}
 .btn:active{transform:scale(.98)}
-.btn:disabled{opacity:.4;cursor:default}
+.btn:disabled{opacity:.62;cursor:default}
 /* 牌面区 */
 .stage{margin-top:26px}
 .empty{color:var(--ink-45);text-align:center;padding:24px 10px;font-size:14px}
@@ -272,6 +272,11 @@ textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .hp-card .mr-del{color:var(--ink-45);font-weight:600;padding:6px 4px}
 .hp-card .hp-edit{color:var(--accent)}
 .hp-card .hp-del:hover{color:#c2436b}
+.btn[hidden]{display:none!important}
+.hp-form-card{border:1px solid var(--line-soft);border-radius:14px;background:rgba(255,255,255,.38);padding:16px 14px;margin-top:14px}
+.hp-form-card .bz-form{gap:14px}
+.hp-form-card .drawbar{margin-top:16px}
+.hp-form-card .bz-hint{margin-top:10px}
 .drawbar .btn.primary{flex:1.6 1 0}
 @media (max-width:480px){.bz-person-card{padding:14px 12px 2px}.bz-hp-row{gap:12px}.bz-hp-card{padding:2px 12px}}
 .bz-ai{max-width:600px;margin:28px auto 0;padding-top:22px;border-top:1px solid var(--line-accent);text-align:center}
@@ -542,8 +547,8 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 .bz-gbtn{border-radius:0;padding:7px 18px 7px 0}
 .bz-gbtn[aria-pressed="true"]{background:transparent;color:var(--accent);box-shadow:none;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
 /* 八字结果：四柱不再是四个方框，只用一条顶线分柱，日柱顶线用主题色加粗 */
-.bz-pillar{border:0;border-top:1px solid var(--line-soft);border-radius:0;background:transparent}
-.bz-pillar.day{border-top:2px solid var(--accent);box-shadow:none}
+.bz-pillar{border:1px solid var(--line-accent);border-radius:12px;background:rgba(255,255,255,.5)}
+.bz-pillar.day{border:1.5px solid var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
 .bz-step{border:0;border-radius:0;background:transparent;padding:5px 6px}
 /* 印占结果：卡片去框留顶线；盘面网格是图表本身，保留细线但改直角 */
 .ved-card{border:0;border-top:1px solid var(--line-soft);border-radius:0;background:transparent}
@@ -688,7 +693,7 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 .spreadchip[aria-pressed="true"]{background:#e9e1fb;color:var(--accent);box-shadow:inset 0 0 0 1px var(--line-accent)}
 .bz-gbtn[aria-pressed="true"]{background:#e9e1fb;color:var(--accent);box-shadow:none}
 .btn:not(.primary){background:#f3effc;color:var(--accent)}
-.btn:not(.primary):disabled{background:transparent;color:var(--ink-45)}
+.btn:not(.primary):disabled{background:#f3effc;color:color-mix(in srgb, var(--ink) 64%, transparent);border-color:var(--line-accent)}
 /* 7）输入框统一：一个淡紫底、深色字、细边框、圆角；标签在框上方，框与框留白分开 */
 .panel input[type="date"],.panel input[type="time"],.panel input[type="text"],.panel input[type="number"],.panel select,.panel textarea{background:#efe9fb;border:1px solid #c9bdea;border-radius:12px;color:var(--ink)}
 .panel textarea{padding:12px 13px}
@@ -1446,7 +1451,8 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 <p class="bz-sectitle" id="minePeopleTitle" style="margin-top:26px">档案</p>
 <p class="bz-note" id="minePeopleHint">存好家人朋友的出生信息，八字合盘时直接选。登录后档案同步到云端，换设备也能选。</p>
 <div id="minePeopleList"></div>
-<div class="bz-form" style="margin-top:14px">
+<div class="hp-form-card">
+<div class="bz-form">
 <label class="bz-field">
 <span class="bz-flabel" id="minePersonNameLabel">名字</span>
 <input type="text" id="minePersonName" autocomplete="off">
@@ -1476,6 +1482,7 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 <button class="btn" id="minePersonCancelBtn" type="button" hidden>取消编辑</button>
 </div>
 <p class="bz-hint" id="minePersonMsg"></p>
+</div>
 </div>
 <p class="bz-sectitle" id="mineSavedTitle" style="margin-top:26px">我保存的记录</p>
 <p class="bz-note" id="mineSavedHint">最多 50 条，满了自动删最旧的。</p>
@@ -3012,6 +3019,7 @@ function pad2(n){ return (n<10?"0":"")+n;}
 function lunarDayName(n){ var u=["","一","二","三","四","五","六","七","八","九","十"]; if(n<=10) return "初"+u[n]; if(n<20) return "十"+u[n-10]; if(n===20) return "二十"; if(n<30) return "廿"+u[n-20]; return "三十";}
 function pillarPy(p){ return STEM_PY[p[0]]+" "+BR_PY[p[1]];}
 function renderBaziResult(){
+if(typeof renderRecq==="function") renderRecq();
 if(!bzLast) return;
 if(bzLast.hepan){ renderHepanResult(); return;}
 var t=BZT(), r=bzLast.res, L=r.lunar;
@@ -5508,7 +5516,7 @@ var cb=$("copyBtn"); if(cb) cb.disabled=true;
 bazi:function(){
 clearInputs("baziSec");
 bzGender="M"; setPressed("bzMale",true); setPressed("bzFemale",false);
-bzLast=null; bzCopyText=""; bzChat=[]; bzChatBusy=false;
+bzLast=null; bzCopyText=""; bzChat=[]; bzChatBusy=false; if(typeof renderRecq==="function") renderRecq();
 if(typeof bzChatInvalidate==="function") bzChatInvalidate();
 clearBoard("bzBoard","bzCopyBtn","baziResult");
 var log=$("bzChatLog"); if(log) log.innerHTML="";
@@ -7430,7 +7438,7 @@ r.style.display=(chartFilter==="all"||c===chartFilter)?"":"none";
 /* ---------- 推荐问题（每个工具结果下方） ---------- */
 var RECQ={
 tarot:{sec:"stageSec",input:"taChatInput",send:"taChatSend",q:{zh:["这组牌最想提醒我注意的是什么？","这件事接下来最可能怎么发展？","我现在最该做的一步是什么？"],en:["What is this spread most trying to flag for me?","How is this most likely to unfold next?","What is the one step I should take now?"],es:["¿Qué es lo que más quiere señalarme esta tirada?","¿Cómo es más probable que evolucione esto?","¿Cuál es el paso que debería dar ahora?"]}},
-bazi:{sec:"baziResult",input:"bzChatInput",send:"bzChatSend",q:{zh:["我的日主和五行结构，最突出的天赋是什么？","我现在走的大运，对事业有什么提醒？","这张盘里最需要注意的短板是什么？"],en:["From my day master and five elements, what is my clearest talent?","What does my current luck pillar suggest for my career?","What is the main weakness this chart warns about?"],es:["Según mi maestro del día y los cinco elementos, ¿cuál es mi talento más claro?","¿Qué sugiere mi ciclo de suerte actual para mi carrera?","¿Cuál es la principal debilidad que advierte esta carta?"]}},
+bazi:{sec:"baziResult",input:"bzChatInput",send:"bzChatSend",q:{zh:["我的日主和五行结构，最突出的天赋是什么？","我现在走的大运，对事业有什么提醒？","这张盘里最需要注意的短板是什么？"],en:["From my day master and five elements, what is my clearest talent?","What does my current luck pillar suggest for my career?","What is the main weakness this chart warns about?"],es:["Según mi maestro del día y los cinco elementos, ¿cuál es mi talento más claro?","¿Qué sugiere mi ciclo de suerte actual para mi carrera?","¿Cuál es la principal debilidad que advierte esta carta?"]},qHepan:{zh:["我们两个合不合？合盘里最合的地方在哪？","我们之间最大的冲突点是什么，怎么化解？","五行上我们互补吗？谁更需要谁？"],en:["Are we a good match? Where do our charts fit best?","What is our biggest friction point, and how do we soften it?","Do our five elements complement each other? Who needs whom more?"],es:["¿Somos compatibles? ¿Dónde encajan mejor nuestras cartas?","¿Cuál es nuestro mayor punto de fricción y cómo suavizarlo?","¿Nuestros cinco elementos se complementan? ¿Quién necesita más a quién?"]}},
 vedic:{sec:"vedicResult",input:"vedChatInput",send:"vedChatSend",q:{zh:["我的上升和月亮星宿说明了什么？","我现在的大运主题是什么？","哪颗行星最弱、有什么补救办法？"],en:["What do my rising sign and Moon nakshatra say about me?","What is the theme of my current dasha?","Which planet is weakest, and what remedies fit?"],es:["¿Qué dicen de mí mi ascendente y mi nakshatra lunar?","¿Cuál es el tema de mi dasha actual?","¿Qué planeta es el más débil y qué remedios encajan?"]}},
 ziwei:{sec:"ziweiResult",input:"zwChatInput",send:"zwChatSend",q:{zh:["我的命宫主星说明我是什么样的人？","我的事业宫和财帛宫怎么样？","我现在的十年大限重点是什么？"],en:["What does the main star in my Life palace say about me?","How do my Career and Wealth palaces look?","What is the focus of my current ten-year period?"],es:["¿Qué dice de mí la estrella principal de mi palacio de la Vida?","¿Cómo se ven mis palacios de Carrera y Riqueza?","¿Cuál es el foco de mi periodo actual de diez años?"]}},
 liuyao:{sec:"liuyaoResult",input:"lyChatInput",send:"lyChatSend",q:{zh:["这一卦的用神旺还是弱？","变卦把事情推向什么方向？","按这卦看，我什么时候行动比较好？"],en:["Is the useful god in this hexagram strong or weak?","Where does the changed hexagram push things?","By this reading, when is a better time to act?"],es:["¿El dios útil de este hexagrama es fuerte o débil?","¿Hacia dónde empuja el hexagrama cambiado?","Según esta lectura, ¿cuándo es mejor actuar?"]}},
@@ -7454,7 +7462,7 @@ var cfg=RECQ[d.getAttribute("data-recq")]; if(!cfg) return;
 d.querySelector(".recq-title").textContent=T.recqTitle;
 d.querySelector(".recq-note").textContent=T.recqNote;
 var list=d.querySelector(".recq-list"); list.innerHTML="";
-(cfg.q[lang()]||cfg.q.zh).forEach(function(q){
+((k==="bazi"&&typeof bzLast!=="undefined"&&bzLast&&bzLast.hepan&&cfg.qHepan)?(cfg.qHepan[lang()]||cfg.qHepan.zh):(cfg.q[lang()]||cfg.q.zh)).forEach(function(q){
 var b=document.createElement("button"); b.type="button"; b.className="recq-chip"; b.textContent=q;
 b.addEventListener("click",function(){
 var inp=$(cfg.input), snd=$(cfg.send);
