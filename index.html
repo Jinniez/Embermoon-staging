@@ -584,6 +584,11 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 .logo-moon svg{width:46px;height:46px;display:block}
 .brand{color:#3e2447;font-weight:600;font-size:32px;letter-spacing:.34em;text-indent:.34em;line-height:1.2;margin:0;text-align:center}
 @media (max-width:420px){.logo-moon svg{width:40px;height:40px}.logo-moon{margin-bottom:10px}.brand{font-size:24px;letter-spacing:.27em;text-indent:.27em}}
+
+/* Ember speak */
+.speak-btn{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font:inherit;font-size:12px;color:var(--ink-60);background:none;border:1px solid var(--line-soft);border-radius:999px;padding:3px 10px;cursor:pointer}
+.speak-btn:hover{color:var(--accent);border-color:var(--line-accent)}
+.speak-btn.speaking{color:var(--accent);border-color:var(--accent)}
 </style>
 <style>
 /* ===== 新增工具：紫微 / 六爻 / 八卦 / 西占星盘 =====
@@ -1572,6 +1577,44 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 
 <div class="toast" id="toast" role="status"></div>
 
+
+<script>
+"use strict";
+/* Ember 朗读：浏览器 speechSynthesis，零后端；不支持则不显示按钮 */
+window.__emberSpeakBtn=function(text){
+if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined") return null;
+var labels={zh:["朗读","停止"],en:["Listen","Stop"],es:["Escuchar","Detener"]};
+var b=document.createElement("button"); b.type="button"; b.className="speak-btn";
+function lab(){ var l=labels[(typeof LANG!=="undefined"&&LANG)||"zh"]||labels.zh; b.textContent=(b.classList.contains("speaking")?"■ ":"♪ ")+(b.classList.contains("speaking")?l[1]:l[0]); }
+lab();
+b.addEventListener("click",function(){
+if(b.classList.contains("speaking")){ try{speechSynthesis.cancel();}catch(e){} return; }
+try{speechSynthesis.cancel();}catch(e){}
+document.querySelectorAll(".speak-btn.speaking").forEach(function(x){ x.classList.remove("speaking"); });
+var clean=String(text||"").replace(/```[\s\S]*?```/g," ").replace(/[#>*_`~|]/g,"").replace(/\[(\d+)\]/g,"").replace(/\s+/g," ").trim();
+if(!clean) return;
+var lang=(typeof LANG!=="undefined"&&LANG)||"zh";
+var prefix=lang==="zh"?"zh":(lang==="es"?"es":"en");
+/* 长文分句，避免 Chrome 长 utterance 中途停 */
+var parts=clean.match(/[^。！？.!?；;]+[。！？.!?；;]?/g)||[clean];
+var voices=[]; try{ voices=speechSynthesis.getVoices()||[]; }catch(e){}
+var voice=null;
+for(var i=0;i<voices.length;i++){ if(voices[i].lang&&voices[i].lang.toLowerCase().indexOf(prefix)===0){ voice=voices[i]; if(/female|zira|samantha|ting|mei|lucia|paulina/i.test(voices[i].name)) break; } }
+b.classList.add("speaking"); lab();
+var done=0;
+parts.forEach(function(part){
+var u=new SpeechSynthesisUtterance(part.trim());
+u.lang=prefix==="zh"?"zh-CN":(prefix==="es"?"es-ES":"en-US");
+if(voice) u.voice=voice;
+u.rate=1;
+u.onend=u.onerror=function(){ done++; if(done>=parts.length){ b.classList.remove("speaking"); lab(); } };
+speechSynthesis.speak(u);
+});
+});
+return b;
+};
+if("speechSynthesis" in window){ try{ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged=function(){}; }catch(e){} }
+</script>
 <script>
 /* EMBER-ANCHOR: js-config | Supabase + Stripe 配置（行 1429–1442） */
 /* Supabase 配置（「我的」用户中心用）：把你自己的 Project URL 和 anon key 填进下面两个引号里
@@ -3306,6 +3349,7 @@ bzChat.forEach(function(m){
 var d=document.createElement("div");
 d.className="bz-msg "+(m.role==="user"?"me":"ai");
 d.textContent=m.content;
+if(m.role!=="user"&&window.__emberSpeakBtn){ var sb=window.__emberSpeakBtn(m.content); if(sb){ d.appendChild(document.createElement("br")); d.appendChild(sb); } }
 log.appendChild(d);
 });
 }
@@ -4031,6 +4075,7 @@ xi:{t:"Occidental",en:"XI ZHAN",desc:"Astrología occidental y tarot: las cartas
 yin:{t:"Jyotish",en:"VÉDICA",desc:"Astrología india: el zodíaco sideral y las 27 nakshatras — calcula la carta natal, lee los dashas y busca los remedios.",inside:"Carta Natal · Nakshatra · Dasha · Remedios · Navamsa",go:"Entrar en Jyotish"}}
 };
 function HOMEGT(){ return HOME_GT[LANG]||HOME_GT.zh; }
+
 function homeSetTexts(){
 var h=HOMEGT();
 $("homeIntro").textContent=h.intro;
@@ -4113,6 +4158,7 @@ renderGroup();
 setMode("group");
 window.scrollTo({top:0,behavior:"smooth"});
 }
+
 $("homeDong").addEventListener("click",function(){ openGroup("dong"); });
 $("homeXi").addEventListener("click",function(){ openGroup("xi"); });
 $("homeYin").addEventListener("click",function(){ openGroup("yin"); });
@@ -5303,6 +5349,7 @@ st.msgs.forEach(function(m){
 var d=document.createElement("div");
 d.className="bz-msg "+(m.role==="user"?"me":"ai");
 d.textContent=m.content;
+if(m.role!=="user"&&window.__emberSpeakBtn){ var sb=window.__emberSpeakBtn(m.content); if(sb){ d.appendChild(document.createElement("br")); d.appendChild(sb); } }
 e.log.appendChild(d);
 });
 }
@@ -6727,6 +6774,7 @@ var d=document.createElement("div");
 d.className="bz-msg "+(m.role==="user"?"me":"ai");
 if(m.role!=="user"&&m.tag){ var tg=document.createElement("span"); tg.className="mtag"; tg.textContent="「"+m.tag+"」"; d.appendChild(tg); d.appendChild(document.createElement("br")); }
 var tx=document.createElement("span"); tx.textContent=m.content; d.appendChild(tx);
+if(m.role!=="user"&&window.__emberSpeakBtn){ var sb2=window.__emberSpeakBtn(m.content); if(sb2){ d.appendChild(document.createElement("br")); d.appendChild(sb2); } }
 if(m.role!=="user"&&m.basis){ var b=document.createElement("span"); b.className="mbasis"; b.textContent=m.basis; d.appendChild(b); }
 log.appendChild(d);
 });
