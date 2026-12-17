@@ -755,6 +755,13 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 .sub-btn:disabled{opacity:.45}
 .sub-cmp{max-width:600px;margin:14px auto 0;font-size:13.5px;line-height:1.65;color:var(--ink-60)}
 .sub-cmp p{margin:3px 0}
+.sub-scene{font-size:13px;font-weight:700;color:var(--accent);margin:3px 0 0;line-height:1.45}
+.sub-trust{max-width:600px;margin:14px auto 0;font-size:12.5px;line-height:1.7;color:var(--ink-60);text-align:center}
+.sub-btn{white-space:nowrap}
+.adv-details,.algo-details{margin-top:2px}
+.adv-details>summary,.algo-details>summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--accent);line-height:1.6;padding:4px 0}
+.adv-details .ved-locrow{margin-top:10px}
+.algo-details .bz-hint{margin-top:4px}
 @media (max-width:420px){.sub-pprice{font-size:21px}.sub-btn{min-width:78px;padding:0 12px}}
 </style>
 <style>
@@ -966,7 +973,7 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 <label class="bz-flabel" id="bzPlaceLabel" for="bzCity">出生地点（城市搜索，可留空）</label>
 <input type="text" id="bzCity" list="cityList" autocomplete="off" placeholder="输入城市名，自动填经纬度及时区">
 </div>
-<div class="ved-locrow">
+<details class="adv-details"><summary data-adv-summary>高级设置（经纬度 / 时区偏移，选城市后自动填）</summary><div class="ved-locrow">
 <div class="bz-field ved-field">
 <label class="bz-flabel" id="bzLatLabel" for="bzLat">纬度</label>
 <input type="number" id="bzLat" step="0.0001" min="-90" max="90" inputmode="decimal">
@@ -979,8 +986,8 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 <label class="bz-flabel" id="bzTzLabel" for="bzTz">时区偏移（UTC±）</label>
 <input type="number" id="bzTz" step="0.25" min="-12" max="14" inputmode="decimal">
 </div>
-</div>
-<p class="bz-hint" id="bzLocHint"></p>
+</div></details>
+<details class="algo-details"><summary data-algo-summary="bzLocHint">出生地校正说明：填城市自动换算时区与真太阳时</summary><p class="bz-hint" id="bzLocHint"></p></details>
 <p class="bz-hint" id="bzTzInfo"></p>
 <p class="bz-hint citystatus" id="bzCityStatus"></p>
 </div>
@@ -1043,7 +1050,7 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 <label class="bz-flabel" id="vedPlaceLabel" for="vedPlace">地点名称</label>
 <input type="text" id="vedPlace" autocomplete="off">
 </div>
-<div class="ved-locrow">
+<details class="adv-details"><summary data-adv-summary>高级设置（经纬度 / 时区偏移，选城市后自动填）</summary><div class="ved-locrow">
 <div class="bz-field ved-field">
 <label class="bz-flabel" id="vedLatLabel" for="vedLat">纬度</label>
 <input type="number" id="vedLat" step="0.0001" min="-90" max="90" inputmode="decimal">
@@ -1056,9 +1063,9 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 <label class="bz-flabel" id="vedTzLabel" for="vedTz">时区偏移（UTC±）</label>
 <input type="number" id="vedTz" step="0.25" min="-12" max="14" inputmode="decimal">
 </div>
-</div>
+</div></details>
 <p class="bz-hint citystatus" id="vedCityStatus"></p>
-<p class="bz-hint" id="vedNote"></p>
+<details class="algo-details"><summary data-algo-summary="vedNote">算法说明：Raman 恒星黄道 · 整宫制，出生时间越准越好</summary><p class="bz-hint" id="vedNote"></p></details>
 </div>
 <div class="drawbar">
 <button class="btn primary" id="vedDrawBtn" type="button">开始排盘</button>
@@ -1098,7 +1105,7 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 <button type="button" class="bz-gbtn" id="zwFemale" aria-pressed="false">女</button>
 </div>
 </div>
-<p class="bz-hint" id="zwNote"></p>
+<details class="algo-details"><summary data-algo-summary="zwNote">算法说明：按农历安星，时辰用当地钟表时间</summary><p class="bz-hint" id="zwNote"></p></details>
 </div>
 <div class="drawbar">
 <button class="btn primary" id="zwDrawBtn" type="button">开始排盘</button>
@@ -1133,7 +1140,7 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 <option value="sun">子孙 · 问健康、子女、解忧</option>
 <option value="xiong">兄弟 · 问朋友、合伙、竞争</option>
 </select>
-<p class="bz-hint" id="lyHint"></p>
+<details class="algo-details"><summary data-algo-summary="lyHint">起卦说明：三枚铜钱摇六次，本卦看现状、变卦看走向</summary><p class="bz-hint" id="lyHint"></p></details>
 </div>
 </div>
 <div class="drawbar">
@@ -1187,7 +1194,7 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 <input type="text" id="mhChars" maxlength="4" autocomplete="off">
 </div>
 </div>
-<p class="bz-hint" id="mhHint"></p>
+<details class="algo-details"><summary data-algo-summary="mhHint">起卦说明：按所选方式定上下卦与动爻</summary><p class="bz-hint" id="mhHint"></p></details>
 </div>
 <div class="drawbar">
 <button class="btn primary" id="mhDrawBtn" type="button">起卦</button>
@@ -1228,7 +1235,7 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 <label class="bz-flabel" id="wAPlaceLabel" for="wAPlace">地点名称</label>
 <input type="text" id="wAPlace" autocomplete="off">
 </div>
-<div class="ved-locrow">
+<details class="adv-details"><summary data-adv-summary>高级设置（经纬度 / 时区偏移，选城市后自动填）</summary><div class="ved-locrow">
 <div class="bz-field ved-field">
 <label class="bz-flabel" id="wALatLabel" for="wALat">纬度</label>
 <input type="number" id="wALat" step="0.0001" min="-90" max="90" inputmode="decimal">
@@ -1241,7 +1248,7 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 <label class="bz-flabel" id="wATzLabel" for="wATz">时区偏移（UTC±）</label>
 <input type="number" id="wATz" step="0.25" min="-12" max="14" inputmode="decimal">
 </div>
-</div>
+</div></details>
 <p class="bz-hint citystatus" id="wACityStatus"></p>
 </div>
 <div class="west-block" id="wBBlock" hidden>
@@ -1262,7 +1269,7 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 <label class="bz-flabel" id="wBPlaceLabel" for="wBPlace">地点名称</label>
 <input type="text" id="wBPlace" autocomplete="off">
 </div>
-<div class="ved-locrow">
+<details class="adv-details"><summary data-adv-summary>高级设置（经纬度 / 时区偏移，选城市后自动填）</summary><div class="ved-locrow">
 <div class="bz-field ved-field">
 <label class="bz-flabel" id="wBLatLabel" for="wBLat">纬度</label>
 <input type="number" id="wBLat" step="0.0001" min="-90" max="90" inputmode="decimal">
@@ -1275,7 +1282,7 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 <label class="bz-flabel" id="wBTzLabel" for="wBTz">时区偏移（UTC±）</label>
 <input type="number" id="wBTz" step="0.25" min="-12" max="14" inputmode="decimal">
 </div>
-</div>
+</div></details>
 <p class="bz-hint citystatus" id="wBCityStatus"></p>
 </div>
 <div class="west-block" id="wTBlock" hidden>
@@ -1299,7 +1306,7 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 <label class="bz-flabel" id="wSRCityLabel" for="wSRCity">生日当天所在城市（可留空 = 出生地）</label>
 <input type="text" id="wSRCity" list="cityList" autocomplete="off">
 </div>
-<div class="ved-locrow">
+<details class="adv-details"><summary data-adv-summary>高级设置（经纬度 / 时区偏移，选城市后自动填）</summary><div class="ved-locrow">
 <div class="bz-field ved-field">
 <label class="bz-flabel" id="wSRLatLabel" for="wSRLat">纬度</label>
 <input type="number" id="wSRLat" step="0.0001" min="-90" max="90" inputmode="decimal">
@@ -1312,10 +1319,10 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 <label class="bz-flabel" id="wSRTzLabel" for="wSRTz">时区偏移（UTC±）</label>
 <input type="number" id="wSRTz" step="0.25" min="-12" max="14" inputmode="decimal">
 </div>
-</div>
+</div></details>
 <p class="bz-hint citystatus" id="wSRCityStatus"></p>
 </div>
-<p class="bz-hint" id="wNote"></p>
+<details class="algo-details"><summary data-algo-summary="wNote">算法说明：热带黄道 · 整宫制，含合盘 / 行运 / 太阳返照</summary><p class="bz-hint" id="wNote"></p></details>
 </div>
 <div class="drawbar">
 <button class="btn primary" id="wDrawBtn" type="button">开始排盘</button>
@@ -1399,19 +1406,19 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 <p class="mine-substatus" id="mineSubStatus">当前：免费版</p>
 <div class="sub-plans">
 <div class="sub-plan">
-<div class="sub-pinfo"><p class="sub-pname" id="subNameM">月度会员</p><p class="sub-pnote" id="subNoteM">随时可取消</p></div>
+<div class="sub-pinfo"><p class="sub-pname" id="subNameM">月度会员</p><p class="sub-scene" id="subSceneM">当下议题 · 短期冲刺</p><p class="sub-pnote" id="subNoteM">随时可取消</p></div>
 <div class="sub-ppricebox"><span class="sub-pprice">$9.99</span><span class="sub-pper" id="subPerM">/月</span></div>
-<button class="btn primary sub-btn" id="mineSubBtnM" type="button">订阅</button>
+<button class="btn primary sub-btn" id="mineSubBtnM" type="button" disabled>即将开通</button>
 </div>
 <div class="sub-plan">
-<div class="sub-pinfo"><p class="sub-pname" id="subNameQ">季度会员</p><p class="sub-pnote" id="subNoteQ">约 $8.33/月，比月付省 17%</p></div>
+<div class="sub-pinfo"><p class="sub-pname" id="subNameQ">季度会员</p><p class="sub-scene" id="subSceneQ">阶段观察</p><p class="sub-pnote" id="subNoteQ">约 $8.33/月，比月付省 17%</p></div>
 <div class="sub-ppricebox"><span class="sub-pprice">$24.99</span><span class="sub-pper" id="subPerQ">/季</span></div>
-<button class="btn primary sub-btn" id="mineSubBtnQ" type="button">订阅</button>
+<button class="btn primary sub-btn" id="mineSubBtnQ" type="button" disabled>即将开通</button>
 </div>
-<div class="sub-plan">
-<div class="sub-pinfo"><p class="sub-pname"><span id="subNameY">年度会员</span><span class="sub-badge" id="subBestTag">最划算</span></p><p class="sub-pnote" id="subNoteY">约 $6.67/月，比月付省 33%</p></div>
+<div class="sub-plan yearly-pick">
+<div class="sub-pinfo"><p class="sub-pname"><span id="subNameY">年度会员</span><span class="sub-badge" id="subBestTag">推荐 · 最划算</span></p><p class="sub-scene" id="subSceneY">长期导师</p><p class="sub-pnote" id="subNoteY">约 $6.67/月 · 约 $0.22/天，比月付省 33%</p></div>
 <div class="sub-ppricebox"><span class="sub-pprice">$79.99</span><span class="sub-pper" id="subPerY">/年</span></div>
-<button class="btn primary sub-btn" id="mineSubBtnY" type="button">订阅</button>
+<button class="btn primary sub-btn" id="mineSubBtnY" type="button" disabled>即将开通</button>
 </div>
 </div>
 <div class="sub-cmp">
@@ -1419,6 +1426,7 @@ textarea:focus{outline:none;border-bottom:2px solid var(--accent)}
 <p id="subCmp2">AI 对话：免费版每天 5 句 · 会员无限次</p>
 <p id="subCmp3">保存记录：免费版最多 50 条 · 会员不限条数</p>
 </div>
+<p class="sub-trust" id="subTrust">开通后：Stripe 安全支付 · 可随时在线取消 · 取消后可用至当前周期结束 · 出生信息与对话只用于你的个人解读</p>
 <p class="bz-error" id="mineSubMsg" hidden></p>
 </div>
 <div id="mineAiBox">
@@ -1629,6 +1637,130 @@ var SUPABASE_ANON_KEY="sb_publishable_x8OBlUotzKhC410n5odaIg_WntETa96";
 var STRIPE_PRICE_MONTHLY="";
 var STRIPE_PRICE_QUARTERLY="";
 var STRIPE_PRICE_YEARLY="";
+
+/* ===== Chart payload enrichment (additive) =====
+   Every tool's chart payload to the mentor carries, beside its existing
+   fields/text, meta:{time_accuracy, calendar/zodiac, note} and
+   core_anchors:{...} taken from the already-computed result object
+   (bzLast / zwLast / vedLast / wLast / lastDraw / lyLast / mhLast).
+   Defined here, before the tools, but only reads those globals lazily at
+   send/attach/save time, so capture always matches the chart on screen.
+   Returns null when no result exists or anything is missing; callers then
+   send the original payload unchanged. Saved charts from before this
+   change have no meta/core_anchors and are sent as plain text as before. */
+window.__emberChartEnrich=function(tool){
+try{
+var W=window;
+function deg(lon){ return (typeof W.vFmtDeg==="function")?W.vFmtDeg(lon):null; }
+if(tool==="bazi"&&W.bzLast&&W.bzLast.res){
+var b=W.bzLast,r=b.res,tt=(typeof W.BZT==="function")?W.BZT():null;
+var elNames=(tt&&tt.el)?tt.el:["木","火","土","金","水"];
+function acc(src,minute){ return src==="exact"?"exact":(src==="shichen"?"shichen_only":((minute===null||minute===undefined)?"unknown":"exact")); }
+function one(rr){ return {day_master:W.gzOf(rr.dGZ[0],rr.dGZ[1]),day_master_stem:W.STEMS[rr.dGZ[0]],
+day_master_element:elNames[W.STEM_EL[rr.dGZ[0]]],
+pillars:[rr.yGZ,rr.mGZ,rr.dGZ,rr.hGZ].map(function(pp){ return pp?W.gzOf(pp[0],pp[1]):null; }),
+elements:{wood:rr.wx[0],fire:rr.wx[1],earth:rr.wx[2],metal:rr.wx[3],water:rr.wx[4]},
+hour_pillar_present:!!rr.hGZ}; }
+var bmeta={tool:"bazi",time_accuracy:acc(b.source,b.minute),
+calendar:"gregorian_input_solar_term_year_month",synastry:!!b.hepan,
+true_solar_time_corrected:!!b.corr,
+note:"Year/month pillars follow solar terms (Lichun year boundary); 23:00+ (zi hour) counts to the next day pillar."+
+(b.corr?" Birthplace timezone and true-solar-time correction applied to person A.":" No birthplace given: no timezone or true-solar-time correction.")};
+var banchors=one(r);
+if(b.hepan){
+bmeta.person_b_time_accuracy=(b.hepan.minute===null||b.hepan.minute===undefined)?"unknown":"exact";
+bmeta.note+=" Person B has no location correction.";
+banchors={synastry:true,person_a:one(r),person_b:one(b.hepan.res)};
+}
+return {meta:bmeta,core_anchors:banchors};
+}
+if(tool==="ziwei"&&W.zwLast&&W.zwLast.res){
+var zr=W.zwLast.res,zt=W.ZWT();
+function pal(idx){ var pp=zr.palaces[idx]; return pp?{palace:zt.palaces[pp.idx],branch:W.BRANCHES[pp.branch],
+ganzhi:W.gzOf(pp.stem,pp.branch),
+stars:pp.stars.map(function(st){ return zt.stars[st]+(zr.huaOf[st]!==undefined?" "+zt.hua[zr.huaOf[st]]:""); })}:null; }
+var shenP=null; zr.palaces.forEach(function(pp){ if(pp.isShen) shenP=pp; });
+return {meta:{tool:"ziwei",time_accuracy:"exact",calendar:"lunar_from_gregorian_input",
+note:"Exact clock time was entered; palaces are determined by the lunar date and the birth shichen (2-hour branch)."},
+core_anchors:{ming_palace:pal(0),shen_palace:shenP?pal(shenP.idx):null,
+wuxing_ju:zt.juNames[zr.ju]||zr.ju,
+sihua:zr.sihua.map(function(st,k){ return zt.stars[st]+" "+zt.hua[k]; }),
+lunar_date:(typeof W.zwLunarStr==="function")?W.zwLunarStr(zr,zt):null}};
+}
+if(tool==="vedic"&&W.vedLast&&W.vedLast.res){
+var vr=W.vedLast.res,vt=W.VEDT();
+return {meta:{tool:"vedic",time_accuracy:"exact",calendar:"gregorian_input",
+zodiac:"sidereal_raman_ayanamsa",
+note:"Sidereal zodiac with Raman ayanamsa; whole-sign houses (Lagna sign = 1st house); Rahu/Ketu are the mean node. Lagna is sensitive to birth-time error."},
+core_anchors:{lagna:{sign:vt.signs[vr.lagnaSign],degree:deg(vr.lagna)},
+moon:{sign:vt.signs[vr.planets[1].sign],nakshatra:vt.nak[vr.nakIdx],pada:vr.pada},
+sun:{sign:vt.signs[vr.planets[0].sign]},
+ayanamsa_deg:Math.round(vr.ayan*100)/100,
+current_dasha:(vr.dasha&&vr.dasha.cur)?{mahadasha:vr.dasha.cur.lord,
+antardasha:vr.dasha.antara?vr.dasha.antara.lord:null}:null}};
+}
+if(tool==="western"&&W.wLast&&W.wLast.chA){
+var w=W.wLast,wt=W.WESTT();
+function big3(ch){ return ch?{sun:wt.signs[ch.planets[0].sign]+" "+deg(ch.planets[0].lon),
+moon:wt.signs[ch.planets[1].sign]+" "+deg(ch.planets[1].lon),
+ascendant:wt.signs[ch.ascSign]+" "+deg(ch.asc),
+mc:wt.signs[ch.mcSign]+" "+deg(ch.mc)}:null; }
+var wanchors={chart_kind:w.kind,person_a:big3(w.chA)};
+if(w.kind==="synastry"&&w.chB) wanchors.person_b=big3(w.chB);
+if(w.kind==="transit"&&w.transit) wanchors.transit={date:w.tDateStr||null,time:w.tTimeStr||null,
+sun:wt.signs[Math.floor(w.transit[0]/30)]+" "+deg(w.transit[0]),
+moon:wt.signs[Math.floor(w.transit[1]/30)]+" "+deg(w.transit[1])};
+if(w.kind==="solar"&&w.chSR) wanchors.solar_return={year:w.srYear||null,chart:big3(w.chSR)};
+return {meta:{tool:"western",time_accuracy:"exact",calendar:"gregorian_input",
+zodiac:"tropical",chart_kind:w.kind,synastry:w.kind==="synastry",
+note:"Tropical zodiac; whole-sign houses (ascendant sign = 1st house)."},
+core_anchors:wanchors};
+}
+if(tool==="tarot"&&W.lastDraw&&W.lastDraw.recs){
+var d=W.lastDraw;
+return {meta:{tool:"tarot",time_accuracy:"unknown",calendar:"none_no_birth_time",
+note:"No birth time is used for a tarot draw; time_accuracy is unknown by design."},
+core_anchors:{spread:W.spName(d.sp),
+cards:d.recs.map(function(rec){ return {position:W.spPos(d.sp)[rec.i],
+card:W.cardName(rec.card),card_en:rec.card.e,
+orientation:rec.rev?"reversed":"upright"}; })}};
+}
+if(tool==="liuyao"&&W.lyLast){
+var c=W.lyLast,lt=W.LYT(),pal2=W.lyPalaceOf(c.lines);
+var moving=[]; c.raw.forEach(function(x,i){ if(x.moving) moving.push(i+1); });
+var chLines=c.lines.map(function(v,i){ return c.raw[i].moving?1-v:v; });
+return {meta:{tool:"liuyao",time_accuracy:"unknown",calendar:"cast_date_only",
+note:"Only the cast date is recorded (no cast time); the month pillar is judged at noon of the cast date."},
+core_anchors:{original_hexagram:W.lyHexName(c.lines).name,
+changed_hexagram:moving.length?W.lyHexName(chLines).name:null,
+moving_lines:moving,
+palace:lt.palNames[pal2.palace]+lt.palSuffix,kind:lt.kinds[pal2.kind],
+shi_line:pal2.shi,ying_line:((pal2.shi-1+3)%6)+1,yong_shen:c.yong,
+cast_day_ganzhi:W.gzOf(c.dayStem,c.dayBranch),
+month_ganzhi:W.gzOf(c.monthStem,c.monthBranch)}};
+}
+if(tool==="meihua"&&W.mhLast&&W.mhLast.res){
+var m=W.mhLast,mr=m.res,mt=W.MHT();
+return {meta:{tool:"meihua",method:m.method,
+time_accuracy:m.method==="time"?"shichen_only":"unknown",
+calendar:m.method==="time"?"lunar_date_plus_shichen":"none_"+m.method,
+note:m.method==="time"?"Cast from the lunar date plus the shichen (2-hour branch) only, no exact minute.":
+"Cast from "+(m.method==="num"?"numbers":"character strokes")+"; no cast time is recorded."},
+core_anchors:{original_hexagram:W.mhHexName(mr.lines),
+mutual_hexagram:W.mhHexName(mr.huLines),
+changed_hexagram:W.mhHexName(mr.bianLines),
+moving_line:mr.moving,ti:W.mhTriName(mr.tiCode),yong:W.mhTriName(mr.yongCode),
+ti_yong_relation:(mt.relNames&&mt.relNames[mr.rel])?mt.relNames[mr.rel]:mr.rel}};
+}
+}catch(e){ return null; }
+return null;
+};
+/* Wrap a tool's existing copy-text chart as {text, meta, core_anchors};
+   the original text is preserved verbatim under .text. */
+window.__emberWrapChartText=function(tool,text){
+var en=window.__emberChartEnrich(tool);
+return en?{text:text,meta:en.meta,core_anchors:en.core_anchors}:text;
+};
 </script>
 <script>
 "use strict";
@@ -2690,7 +2822,7 @@ var HIDDEN=[[9],[5,9,7],[0,2,4],[1],[4,1,9],[2,6,4],[3,5],[5,3,1],[6,8,4],[7],[4
 var JIE_POS=[[2,2],[4,3],[6,4],[8,5],[10,6],[12,7],[14,8],[16,9],[18,10],[20,11],[22,0],[0,1]];
 var JIE_SET={0:1,2:1,4:1,6:1,8:1,10:1,12:1,14:1,16:1,18:1,20:1,22:1};
 var BZ={
-zh:{title:"八字排盘",tabTarot:"塔罗",tabBazi:"八字",dateLabel:"出生日期（公历）",timeLabel:"出生时间",shichenUnknown:"不知道时辰",exactPh:"或填准确时间",genderLabel:"性别",male:"男",female:"女",draw:"开始排盘",copy:"复制结果",aiBtn:"AI 解读",aiLoading:"正在解读…",aiTitle:"AI 解读",aiError:"解读失败：服务器太忙了，请过一会儿再点一次。",aiRetry:function(n){return "服务器有点忙，正在自动重试（第 "+n+" 次）…解读要等一会儿，别关页面。";},chatGreet:"我是 Ember。这张盘我看到了，你想先问哪方面？",chatPh:"想问什么，直接打字…",chatSend:"发送",chatThinking:"正在回复…",chatWait:"还在回复中，这次有点慢，别关页面，再等一下…",chatError:"这条没送出去：自动重试了几次，服务器还是忙。问题已放回输入框，过一会儿点发送再试一次。",chatLimit:"今天的免费 AI 对话已用完（每天 5 句）。开通会员后可以无限对话——点顶部的「我的」就能订阅。",
+zh:{title:"八字排盘",tabTarot:"塔罗",tabBazi:"八字",dateLabel:"出生日期（公历）",timeLabel:"出生时间",shichenUnknown:"不知道时辰",exactPh:"或填准确时间",genderLabel:"性别",male:"男",female:"女",draw:"开始排盘",copy:"复制结果",aiBtn:"AI 解读",aiLoading:"正在解读…",aiTitle:"AI 解读",aiError:"解读失败：服务器太忙了，请过一会儿再点一次。",aiRetry:function(n){return "服务器有点忙，正在自动重试（第 "+n+" 次）…解读要等一会儿，别关页面。";},chatGreet:"我是 Ember。这张盘我看到了，你想先问哪方面？",chatPh:"想问什么，直接打字…",chatSend:"发送",chatThinking:"正在回复…",chatWait:"还在回复中，这次有点慢，别关页面，再等一下…",chatError:"这条没送出去：自动重试了几次，服务器还是忙。问题已放回输入框，过一会儿点发送再试一次。",chatLimit:"今天的免费句数用完了（每天 5 句），但这个话题还没聊完——结合你的大运（dasha）与行运（transit）还能往下看。想现在继续，可以去「我的 · 订阅」看看会员方案，升级后无限对话（订阅即将开通）；不着急的话，明天零点后回来，我们接着这一句聊，你的问题还留在这里。",
 pillars:["年柱","月柱","日柱","时柱"],dayMaster:"日主",hiddenLabel:"藏干",unknown:"未知",
 solarL:"公历",lunarL:"农历",jieqiL:"节气",dayunL:"大运",forward:"顺行",backward:"逆行",startAt:function(a){return "约 "+a+" 起运";},
 wxL:"五行分布",wxMethod:"按四柱天干 + 地支本气统计",godsL:"十神",
@@ -2708,7 +2840,7 @@ noteShichen:"只选了时辰：节气交接按该时辰的中点时刻判断；�
 manual:"自动复制没有成功，下面是这次排盘的全部内容，长按（或全选）即可手动复制：",
 disclaimer:"本页面内容仅供娱乐参考。",
 copyHead:""},
-en:{title:"BaZi Chart",tabTarot:"Tarot",tabBazi:"BaZi",dateLabel:"Birth date (Gregorian)",timeLabel:"Birth time",shichenUnknown:"I don't know",exactPh:"or exact time",genderLabel:"Gender",male:"Male",female:"Female",draw:"Cast Chart",copy:"Copy Result",aiBtn:"AI Reading",aiLoading:"Reading…",aiTitle:"AI Reading",aiError:"Reading failed: the server is too busy. Please wait a bit and tap once more.",aiRetry:function(n){return "The server is busy — retrying automatically (attempt "+n+")… Readings can take a while; please keep this page open.";},chatGreet:"I’ve seen your chart — what would you like to ask first?",chatPh:"Type your question…",chatSend:"Send",chatThinking:"Replying…",chatWait:"Still replying — it's slow this time. Keep this page open a little longer…",chatError:"That message didn't go through — retried a few times, but the server is still busy. Your question is back in the box; wait a moment and tap Send again.",chatLimit:"You've used today's free AI messages (5 a day). Members chat without limits — subscribe under “Mine” at the top.",
+en:{title:"BaZi Chart",tabTarot:"Tarot",tabBazi:"BaZi",dateLabel:"Birth date (Gregorian)",timeLabel:"Birth time",shichenUnknown:"I don't know",exactPh:"or exact time",genderLabel:"Gender",male:"Male",female:"Female",draw:"Cast Chart",copy:"Copy Result",aiBtn:"AI Reading",aiLoading:"Reading…",aiTitle:"AI Reading",aiError:"Reading failed: the server is too busy. Please wait a bit and tap once more.",aiRetry:function(n){return "The server is busy — retrying automatically (attempt "+n+")… Readings can take a while; please keep this page open.";},chatGreet:"I’ve seen your chart — what would you like to ask first?",chatPh:"Type your question…",chatSend:"Send",chatThinking:"Replying…",chatWait:"Still replying — it's slow this time. Keep this page open a little longer…",chatError:"That message didn't go through — retried a few times, but the server is still busy. Your question is back in the box; wait a moment and tap Send again.",chatLimit:"Today's free messages are used up (5 a day), but this thread isn't finished — there's more to see in it through your dasha and current transits. To keep going now, see the membership plans under Mine · Subscription: members chat without limits (subscriptions opening soon). If it can wait, come back tomorrow after midnight and we'll pick up right here — your question stays in the box.",
 pillars:["Year Pillar","Month Pillar","Day Pillar","Hour Pillar"],dayMaster:"Day Master",hiddenLabel:"Hidden",unknown:"Unknown",
 solarL:"Gregorian",lunarL:"Lunar",jieqiL:"Solar terms",dayunL:"Luck Pillars",forward:"Forward",backward:"Reverse",startAt:function(a){return "starts at about age "+a;},
 wxL:"Five Elements",wxMethod:"Counted from the four stems + the main qi of the four branches",godsL:"Ten Gods",
@@ -2726,7 +2858,7 @@ noteShichen:"Shichen only: solar-term transitions are judged at the midpoint of 
 manual:"Auto-copy didn't work. Here is the full chart — long-press (or select all) to copy it manually:",
 disclaimer:"For entertainment purposes only.",
 copyHead:"[EMBERMOON BaZi Chart]"},
-es:{title:"Carta BaZi",tabTarot:"Tarot",tabBazi:"BaZi",dateLabel:"Fecha de nacimiento (gregoriano)",timeLabel:"Hora de nacimiento",shichenUnknown:"No lo sé",exactPh:"u hora exacta",genderLabel:"Sexo",male:"Hombre",female:"Mujer",draw:"Calcular",copy:"Copiar resultado",aiBtn:"Lectura con IA",aiLoading:"Leyendo…",aiTitle:"Lectura con IA",aiError:"La lectura falló: el servidor está muy ocupado. Espera un poco y toca una vez más.",aiRetry:function(n){return "El servidor está ocupado: reintentando automáticamente (intento "+n+")… La lectura puede tardar; no cierres la página.";},chatGreet:"Ya vi tu carta, ¿qué quieres preguntar primero?",chatPh:"Escribe tu pregunta…",chatSend:"Enviar",chatThinking:"Respondiendo…",chatWait:"Sigo respondiendo: esta vez va lento. No cierres la página, espera un poco más…",chatError:"Ese mensaje no salió: lo reintenté varias veces y el servidor sigue ocupado. Tu pregunta volvió al cuadro; espera un momento y toca Enviar otra vez.",chatLimit:"Ya usaste los mensajes gratis de hoy (5 al día). Los miembros chatean sin límite: suscríbete en «Mi cuenta» arriba.",
+es:{title:"Carta BaZi",tabTarot:"Tarot",tabBazi:"BaZi",dateLabel:"Fecha de nacimiento (gregoriano)",timeLabel:"Hora de nacimiento",shichenUnknown:"No lo sé",exactPh:"u hora exacta",genderLabel:"Sexo",male:"Hombre",female:"Mujer",draw:"Calcular",copy:"Copiar resultado",aiBtn:"Lectura con IA",aiLoading:"Leyendo…",aiTitle:"Lectura con IA",aiError:"La lectura falló: el servidor está muy ocupado. Espera un poco y toca una vez más.",aiRetry:function(n){return "El servidor está ocupado: reintentando automáticamente (intento "+n+")… La lectura puede tardar; no cierres la página.";},chatGreet:"Ya vi tu carta, ¿qué quieres preguntar primero?",chatPh:"Escribe tu pregunta…",chatSend:"Enviar",chatThinking:"Respondiendo…",chatWait:"Sigo respondiendo: esta vez va lento. No cierres la página, espera un poco más…",chatError:"Ese mensaje no salió: lo reintenté varias veces y el servidor sigue ocupado. Tu pregunta volvió al cuadro; espera un momento y toca Enviar otra vez.",chatLimit:"Se acabaron los mensajes gratuitos de hoy (5 al día), pero este tema no ha terminado: aún hay más que ver en tu dasha y tus tránsitos actuales. Para seguir ahora, mira los planes en «Mi cuenta · Suscripción»: los miembros chatean sin límite (suscripción muy pronto). Si puede esperar, vuelve mañana después de medianoche y seguimos justo aquí; tu pregunta queda en el cuadro.",
 pillars:["Pilar del Año","Pilar del Mes","Pilar del Día","Pilar de la Hora"],dayMaster:"Señor del Día",hiddenLabel:"Ocultos",unknown:"Desconocida",
 solarL:"Gregoriano",lunarL:"Lunar",jieqiL:"Términos solares",dayunL:"Ciclos de Suerte",forward:"Directo",backward:"Inverso",startAt:function(a){return "comienza hacia los "+a;},
 wxL:"Cinco Elementos",wxMethod:"Contados desde los cuatro troncos + el qi principal de las cuatro ramas",godsL:"Diez Dioses",
@@ -3325,22 +3457,28 @@ if(inp) inp.disabled=false;
 if(sb) sb.disabled=false;
 }
 function bzChartPayload(){
-var tt=BZT(), r=bzLast.res;
+var tt=BZT(), r=bzLast.res, out;
 if(bzLast.hepan){ var rb=bzLast.hepan.res;
 function hpOne(rr,g,yy,mm,dd){ return {dayMaster:gzOf(rr.dGZ[0],rr.dGZ[1]),
 pillars:[rr.yGZ,rr.mGZ,rr.dGZ,rr.hGZ].map(function(p){return p?gzOf(p[0],p[1]):null;}),
 elements:[0,1,2,3,4].map(function(e){return tt.el[e]+" "+rr.wx[e];}).join(" · "),
 gender:g,birth:yy+"-"+pad2(mm)+"-"+pad2(dd)};}
-return {synastry:true,dayMaster:gzOf(r.dGZ[0],r.dGZ[1]),
+out={synastry:true,dayMaster:gzOf(r.dGZ[0],r.dGZ[1]),
 pillars:[r.yGZ,r.mGZ,r.dGZ,r.hGZ].map(function(p){return p?gzOf(p[0],p[1]):null;}),
 personA:hpOne(r,bzLast.gender,bzLast.y,bzLast.mo,bzLast.d),
 personB:hpOne(rb,bzLast.hepan.gender,bzLast.hepan.y,bzLast.hepan.mo,bzLast.hepan.d),
-comparison:hpCompareRows(r,rb).map(function(x){return x[0]+": "+x[1];}).join("\n")};}
-return {dayMaster:gzOf(r.dGZ[0],r.dGZ[1]),
+comparison:hpCompareRows(r,rb).map(function(x){return x[0]+": "+x[1];}).join("\n")};
+}else{
+out={dayMaster:gzOf(r.dGZ[0],r.dGZ[1]),
 pillars:[r.yGZ,r.mGZ,r.dGZ,r.hGZ].map(function(p){return p?gzOf(p[0],p[1]):null;}),
 elements:[0,1,2,3,4].map(function(e){return tt.el[e]+" "+r.wx[e];}).join(" · "),
 dayun:(r.forward?tt.forward:tt.backward)+" · "+tt.startAt(Math.floor(r.startMonths/12)+tt.ageUnit),
 gender:bzLast.gender,birth:bzLast.y+"-"+pad2(bzLast.mo)+"-"+pad2(bzLast.d)};
+}
+/* additive: meta + core_anchors beside the existing fields */
+var en=(typeof window.__emberChartEnrich==="function")?window.__emberChartEnrich("bazi"):null;
+if(en){ out.meta=en.meta; out.core_anchors=en.core_anchors; }
+return out;
 }
 function bzChatRender(){
 var log=$("bzChatLog"); if(!log) return;
@@ -5498,12 +5636,12 @@ if(e.input) e.input.setAttribute("placeholder",tt.chatPh);
 };
 }
 var SYS_CHATS={
-ziwei:sysChatMake({sys:"ziwei",p:"zw",has:function(){ return !!zwLast; },chart:function(){ return zwCopyText; }}),
-vedic:sysChatMake({sys:"vedic",p:"ved",has:function(){ return !!vedLast; },chart:function(){ return vedCopyText; }}),
-western:sysChatMake({sys:"western",p:"w",has:function(){ return !!wLast; },chart:function(){ return wCopyText; }}),
-tarot:sysChatMake({sys:"tarot",p:"ta",wrapId:"taChatWrap",has:function(){ return !!lastDraw; },chart:function(){ return copyText; }}),
-liuyao:sysChatMake({sys:"liuyao",p:"ly",has:function(){ return !!lyLast; },chart:function(){ return lyCopyText; }}),
-meihua:sysChatMake({sys:"meihua",p:"mh",has:function(){ return !!mhLast; },chart:function(){ return mhCopyText; }})
+ziwei:sysChatMake({sys:"ziwei",p:"zw",has:function(){ return !!zwLast; },chart:function(){ return window.__emberWrapChartText?window.__emberWrapChartText("ziwei",zwCopyText):zwCopyText; }}),
+vedic:sysChatMake({sys:"vedic",p:"ved",has:function(){ return !!vedLast; },chart:function(){ return window.__emberWrapChartText?window.__emberWrapChartText("vedic",vedCopyText):vedCopyText; }}),
+western:sysChatMake({sys:"western",p:"w",has:function(){ return !!wLast; },chart:function(){ return window.__emberWrapChartText?window.__emberWrapChartText("western",wCopyText):wCopyText; }}),
+tarot:sysChatMake({sys:"tarot",p:"ta",wrapId:"taChatWrap",has:function(){ return !!lastDraw; },chart:function(){ return window.__emberWrapChartText?window.__emberWrapChartText("tarot",copyText):copyText; }}),
+liuyao:sysChatMake({sys:"liuyao",p:"ly",has:function(){ return !!lyLast; },chart:function(){ return window.__emberWrapChartText?window.__emberWrapChartText("liuyao",lyCopyText):lyCopyText; }}),
+meihua:sysChatMake({sys:"meihua",p:"mh",has:function(){ return !!mhLast; },chart:function(){ return window.__emberWrapChartText?window.__emberWrapChartText("meihua",mhCopyText):mhCopyText; }})
 };
 window.__sysChat={
 refresh:function(k){ var c=SYS_CHATS[k]; if(c) c.refresh(); },
@@ -5642,7 +5780,7 @@ zh:{title:"我的",email:"邮箱",password:"密码",login:"登录",signup:"注�
 checkEmail:"注册成功。如果邮箱收到确认信，先点信里的链接，再回来登录。",
 birthTitle:"我的出生信息",date:"出生日期",time:"出生时间",gender:"性别",male:"男",female:"女",place:"出生地",placePh:"填写你出生的城市",
 saveProfile:"保存出生信息",profileSaved:"已保存。以后排盘会自动带入。",
-savedTitle:"我保存的记录",mineMemTitle:"Ember 记得",mineMemEmpty:"还没有。你在这里说过的事，会记在这里。",savedHint:"最多 50 条，满了自动删最旧的。",
+savedTitle:"我保存的记录",mineMemTitle:"导师眼中的你",mineMemEmpty:"还没有。你在这里说过的事，会记在这里。",mineMemHint:"Ember 记住的关于你的事都在这里。每条都能删，删掉后导师就不再记得它。",mineMemClear:"清空全部记忆",mineMemClearSure:"再点一次确认清空",mineMemCleared:"已清空。",mineMemUnavailable:"记忆暂时读不出来——可能是还没开通，或网络有问题。聊天不受影响，稍后再来看看。",mineMemLoading:"加载中…",mineMemKind:{fact:"事实",preference:"偏好",goal:"目标"},savedHint:"最多 50 条，满了自动删最旧的。",
 emptyList:"还没有保存的记录。做完一次排盘，点「保存这次结果」，就会出现在这里。",
 saveBtn:"保存这次结果",saved:"已保存到「我的」。",needLogin:"先登录才能保存——正在带你去「我的」。",
 noResult:"还没有结果可保存。",notCfg:"暂时还不能登录，请稍后再来看看。",
@@ -5671,19 +5809,21 @@ profilePartial:"已保存大部分内容，出生地这次没存上，请再保�
 subTitle:"订阅会员",statusFree:"当前：免费版",
 statusPro:function(plan,until){ return "当前：会员 · "+plan+(until?(" · 有效期至 "+until):""); },
 planM:"月度会员",planQ:"季度会员",planY:"年度会员",perM:"/月",perQ:"/季",perY:"/年",
-noteM:"随时可取消",noteQ:"约 $8.33/月，比月付省 17%",noteY:"约 $6.67/月，比月付省 33%",
-bestTag:"最划算",subBtn:"订阅",subCurrent:"当前方案",subNotOpen:"订阅还没开通",
+noteM:"随时可取消",noteQ:"约 $8.33/月，比月付省 17%",noteY:"约 $6.67/月 · 约 $0.22/天，比月付省 33%",
+sceneM:"当下议题 · 短期冲刺",sceneQ:"阶段观察",sceneY:"长期导师",
+trust:"开通后：Stripe 安全支付 · 可随时在线取消 · 取消后可用至当前周期结束 · 出生信息与对话只用于你的个人解读",
+bestTag:"推荐 · 最划算",subBtn:"订阅",subSoon:"即将开通",subCurrent:"当前方案",subNotOpen:"订阅还没开通",
 subNeedSb:"订阅还没开通",
 cmp1:"全部排盘：免费版与会员都免费",cmp2:"AI 对话：免费版每天 5 句 · 会员无限次",cmp3:"保存记录：免费版最多 50 条 · 会员不限条数",
 savedHintPro:"会员不限条数。",
 subRenew:"续费",chatHead:"—— 和 AI 的对话 ——",chatMe:"我",chatAi:"AI",
-aiTitle:"今天的 AI 对话",aiLeft:function(n){ return "今天还剩 "+n+" 句"; },aiNone:"导师还记得你上次说的那些事，今天先到这里，明天零点后继续；会员不限句数。",aiUnlimited:"会员不限次，今天想问多少都可以。",
+aiTitle:"今天的 AI 对话",aiLeft:function(n){ return "今天还剩 "+n+" 句"; },aiNone:"今天的免费句数用完了，这个话题还没聊完——结合大运（dasha）与行运（transit）还能往下看。升级会员后无限对话（订阅即将开通）；不着急的话，明天零点后回来接着聊。",aiUnlimited:"会员不限次，今天想问多少都可以。",
 acctTitle:"账号",acctEmail:function(e){ return "登录邮箱："+e; },newPass:"新密码",passPh:"至少 6 位",changePass:"修改密码",passEmpty:"先输入新密码（至少 6 位）。",passDone:"密码已改好，下次登录用新密码。",passFail:"改密码没成功，请稍后再试一次。",deleting:"删除中…",delAcct:"删除账号",delAcctWarn:"删除后，你的出生信息和保存的记录都会清掉，这个账号也无法再登录。",delAcctSure:"再点一次确认删除",delAcctDone:"账号和全部数据已删除。"},
 en:{title:"Mine",email:"Email",password:"Password",login:"Log In",signup:"Sign Up",logout:"Log Out",
 checkEmail:"You're signed up. If a confirmation email arrives, tap its link first, then come back and log in.",
 birthTitle:"My Birth Details",date:"Birth date",time:"Birth time",gender:"Gender",male:"Male",female:"Female",place:"Birthplace",placePh:"Enter the city where you were born",
 saveProfile:"Save Birth Details",profileSaved:"Saved. Charts will fill these in automatically.",
-savedTitle:"My Saved Readings",mineMemTitle:"What Ember remembers",mineMemEmpty:"Nothing yet. What you share here will be kept in this section.",savedHint:"Up to 50 — the oldest is removed automatically when full.",
+savedTitle:"My Saved Readings",mineMemTitle:"You, as Ember sees you",mineMemEmpty:"Nothing yet. What you share here will be kept in this section.",mineMemHint:"Everything Ember remembers about you is here. Delete any item and Ember will no longer remember it.",mineMemClear:"Clear all memories",mineMemClearSure:"Tap again to confirm clearing",mineMemCleared:"Cleared.",mineMemUnavailable:"Memories cannot be loaded right now — they may not be enabled yet, or the network is having trouble. Chat is unaffected; check back later.",mineMemLoading:"Loading…",mineMemKind:{fact:"Fact",preference:"Preference",goal:"Goal"},savedHint:"Up to 50 — the oldest is removed automatically when full.",
 emptyList:"Nothing saved yet. After a reading, tap “Save This Result” and it will show up here.",
 saveBtn:"Save This Result",saved:"Saved to “Mine”.",needLogin:"Log in first to save — taking you to “Mine”.",
 noResult:"No result to save yet.",notCfg:"Sign-in isn't available right now. Please check back later.",
@@ -5712,19 +5852,21 @@ profilePartial:"Most of it is saved, but the birthplace didn't save this time. P
 subTitle:"Membership",statusFree:"Current plan: Free",
 statusPro:function(plan,until){ return "Current plan: Member · "+plan+(until?(" · until "+until):""); },
 planM:"Monthly",planQ:"Quarterly",planY:"Yearly",perM:"/month",perQ:"/quarter",perY:"/year",
-noteM:"Cancel anytime",noteQ:"About $8.33/mo — save 17% vs monthly",noteY:"About $6.67/mo — save 33% vs monthly",
-bestTag:"Best value",subBtn:"Subscribe",subCurrent:"Current plan",subNotOpen:"Subscriptions aren't open yet",
+noteM:"Cancel anytime",noteQ:"About $8.33/mo — save 17% vs monthly",noteY:"About $6.67/mo · about $0.22/day — save 33% vs monthly",
+sceneM:"A current question · a short sprint",sceneQ:"Watching a season unfold",sceneY:"A long-term mentor",
+trust:"When subscriptions open: secure payment via Stripe · cancel online anytime · access continues until the end of the current period · your birth details and conversations are used only for your personal reading",
+bestTag:"Recommended · Best value",subBtn:"Subscribe",subSoon:"Coming soon",subCurrent:"Current plan",subNotOpen:"Subscriptions aren't open yet",
 subNeedSb:"Subscriptions aren't open yet",
 cmp1:"All charts: free on both plans",cmp2:"AI chat: 5 messages a day free · unlimited for members",cmp3:"Saved readings: up to 50 free · unlimited for members",
 savedHintPro:"Unlimited on your membership.",
 subRenew:"Renew",chatHead:"— Chat with the AI —",chatMe:"Me",chatAi:"AI",
-aiTitle:"Today's AI Chat",aiLeft:function(n){ return n+" of today's 5 left"; },aiNone:"Ember still remembers what you shared last time. We continue after midnight — members ask without limits.",aiUnlimited:"Unlimited for members — ask as much as you like today.",
+aiTitle:"Today's AI Chat",aiLeft:function(n){ return n+" of today's 5 left"; },aiNone:"Today's free messages are used up, but this thread isn't finished — there's more to see through your dasha and current transits. Members chat without limits (subscriptions opening soon); if it can wait, come back tomorrow after midnight and we'll pick it up again.",aiUnlimited:"Unlimited for members — ask as much as you like today.",
 acctTitle:"Account",acctEmail:function(e){ return "Signed in as: "+e; },newPass:"New password",passPh:"At least 6 characters",changePass:"Change Password",passEmpty:"Enter a new password first (at least 6 characters).",passDone:"Password changed. Use it next time you log in.",passFail:"Couldn't change the password. Please try again in a moment.",deleting:"Deleting…",delAcct:"Delete Account",delAcctWarn:"This removes your birth details and all saved readings, and this account will no longer be able to log in.",delAcctSure:"Tap again to confirm deletion",delAcctDone:"Your account and all its data are deleted."},
 es:{title:"Mi cuenta",email:"Correo electrónico",password:"Contraseña",login:"Iniciar sesión",signup:"Registrarse",logout:"Cerrar sesión",
 checkEmail:"Registro completo. Si llega un correo de confirmación, toca primero su enlace y luego vuelve para iniciar sesión.",
 birthTitle:"Mis datos de nacimiento",date:"Fecha de nacimiento",time:"Hora de nacimiento",gender:"Sexo",male:"Hombre",female:"Mujer",place:"Lugar de nacimiento",placePh:"Escribe la ciudad donde naciste",
 saveProfile:"Guardar datos",profileSaved:"Guardado. Las cartas se rellenarán automáticamente.",
-savedTitle:"Mis lecturas guardadas",mineMemTitle:"Lo que Ember recuerda",mineMemEmpty:"Todavía nada. Lo que compartas aquí quedará en esta sección.",savedHint:"Hasta 50; al llenarse se borra la más antigua.",
+savedTitle:"Mis lecturas guardadas",mineMemTitle:"Cómo te ve Ember",mineMemEmpty:"Todavía nada. Lo que compartas aquí quedará en esta sección.",mineMemHint:"Todo lo que Ember recuerda de ti está aquí. Elimina cualquier elemento y Ember dejará de recordarlo.",mineMemClear:"Borrar todos los recuerdos",mineMemClearSure:"Toca otra vez para confirmar",mineMemCleared:"Borrado.",mineMemUnavailable:"Los recuerdos no se pueden cargar ahora: puede que aún no estén activados o que haya un problema de red. El chat no se ve afectado; vuelve más tarde.",mineMemLoading:"Cargando…",mineMemKind:{fact:"Dato",preference:"Preferencia",goal:"Meta"},savedHint:"Hasta 50; al llenarse se borra la más antigua.",
 emptyList:"Aún no tienes nada guardado. Después de una lectura, toca «Guardar este resultado» y aparecerá aquí.",
 saveBtn:"Guardar este resultado",saved:"Guardado en «Mi cuenta».",needLogin:"Inicia sesión primero para guardar: te llevo a «Mi cuenta».",
 noResult:"Aún no hay resultado que guardar.",notCfg:"El inicio de sesión no está disponible por ahora. Vuelve a intentarlo más tarde.",
@@ -5753,13 +5895,15 @@ profilePartial:"Se guardó casi todo, pero el lugar de nacimiento no se guardó 
 subTitle:"Suscripción",statusFree:"Plan actual: Gratis",
 statusPro:function(plan,until){ return "Plan actual: Miembro · "+plan+(until?(" · hasta el "+until):""); },
 planM:"Mensual",planQ:"Trimestral",planY:"Anual",perM:"/mes",perQ:"/trimestre",perY:"/año",
-noteM:"Cancela cuando quieras",noteQ:"Unos $8.33/mes: ahorras 17 % frente al mensual",noteY:"Unos $6.67/mes: ahorras 33 % frente al mensual",
-bestTag:"La mejor opción",subBtn:"Suscribirse",subCurrent:"Plan actual",subNotOpen:"La suscripción aún no está disponible",
+noteM:"Cancela cuando quieras",noteQ:"Unos $8.33/mes: ahorras 17 % frente al mensual",noteY:"Unos $6.67/mes · unos $0.22/día: ahorras 33 % frente al mensual",
+sceneM:"Un tema actual · un impulso corto",sceneQ:"Observar una etapa",sceneY:"Un mentor a largo plazo",
+trust:"Cuando se abra la suscripción: pago seguro con Stripe · cancela en línea cuando quieras · el acceso continúa hasta el final del periodo en curso · tus datos de nacimiento y conversaciones se usan solo para tu lectura personal",
+bestTag:"Recomendado · Mejor valor",subBtn:"Suscribirse",subSoon:"Próximamente",subCurrent:"Plan actual",subNotOpen:"La suscripción aún no está disponible",
 subNeedSb:"La suscripción aún no está disponible",
 cmp1:"Todas las cartas: gratis en ambos planes",cmp2:"Chat con IA: 5 mensajes al día gratis · ilimitado para miembros",cmp3:"Lecturas guardadas: hasta 50 gratis · ilimitadas para miembros",
 savedHintPro:"Ilimitado con tu suscripción.",
 subRenew:"Renovar",chatHead:"— Conversación con la IA —",chatMe:"Yo",chatAi:"IA",
-aiTitle:"Chat con IA de hoy",aiLeft:function(n){ return "Te quedan "+n+" de los 5 de hoy"; },aiNone:"Ember aún recuerda lo que compartiste la última vez. Seguimos después de medianoche; los miembros no tienen límite.",aiUnlimited:"Ilimitado para miembros: pregunta todo lo que quieras hoy.",
+aiTitle:"Chat con IA de hoy",aiLeft:function(n){ return "Te quedan "+n+" de los 5 de hoy"; },aiNone:"Se acabaron los mensajes gratuitos de hoy, pero este tema no ha terminado: aún hay más que ver en tu dasha y tus tránsitos actuales. Los miembros chatean sin límite (suscripción muy pronto); si puede esperar, vuelve mañana después de medianoche y seguimos.",aiUnlimited:"Ilimitado para miembros: pregunta todo lo que quieras hoy.",
 acctTitle:"Cuenta",acctEmail:function(e){ return "Sesión iniciada como: "+e; },newPass:"Nueva contraseña",passPh:"Al menos 6 caracteres",changePass:"Cambiar contraseña",passEmpty:"Escribe primero una contraseña nueva (al menos 6 caracteres).",passDone:"Contraseña cambiada. Úsala la próxima vez que inicies sesión.",passFail:"No se pudo cambiar la contraseña. Inténtalo de nuevo en un momento.",deleting:"Eliminando…",delAcct:"Eliminar cuenta",delAcctWarn:"Esto borra tus datos de nacimiento y todas tus lecturas guardadas, y esta cuenta ya no podrá iniciar sesión.",delAcctSure:"Toca otra vez para confirmar",delAcctDone:"Tu cuenta y todos sus datos han sido eliminados."}
 };
 function UMT(){ return UMTXT[LANG]||UMTXT.zh; }
@@ -5859,11 +6003,13 @@ st.textContent=t.statusPro(planName(mineSub.plan),until);
 st.textContent=t.statusFree;
 }
 }
+var subPrices={monthly:window.STRIPE_PRICE_MONTHLY||"",quarterly:window.STRIPE_PRICE_QUARTERLY||"",yearly:window.STRIPE_PRICE_YEARLY||""};
 [["monthly","mineSubBtnM"],["quarterly","mineSubBtnQ"],["yearly","mineSubBtnY"]].forEach(function(pair){
 var b=$(pair[1]); if(!b) return;
 var cur=minePremium&&mineSub&&mineSub.plan===pair[0];
-b.textContent=cur?t.subRenew:t.subBtn;
-b.disabled=false;
+var open=!!subPrices[pair[0]];
+b.textContent=cur?t.subRenew:(open?t.subBtn:t.subSoon);
+b.disabled=!open;
 });
 var hint=$("mineSavedHint"); if(hint) hint.textContent=minePremium?t.savedHintPro:t.savedHint;
 renderQuota();
@@ -5974,38 +6120,70 @@ mineRows=r.data||[];
 renderList();
 });
 }
-/* ---------- Ember 记得：导师长期记忆（mentor_memories 表），显示在「我的」概览 ---------- */
-var mineMemories=[];
+/* ---------- 导师眼中的你：导师长期记忆（mentor_memories 表 id/content/kind/
+   created_at，RLS 只读自己的行），显示在「我的」概览；逐条删 + 清空全部。
+   表未建 / 读取失败时显示三语不可用提示，不影响聊天与其它区块 ---------- */
+var mineMemories=[], mineMemState="idle", mineMemClearArm=false;
 function loadMemories(){
-if(!sb||!mineUser) return;
+if(!sb||!mineUser){ mineMemories=[]; mineMemState="idle"; mineMemClearArm=false; renderMineMemories(); return; }
+mineMemState="loading"; renderMineMemories();
 sb.from("mentor_memories").select("id,content,kind,created_at").eq("user_id",mineUser.id).order("created_at",{ascending:false}).limit(50).then(function(r){
-if(r.error) return;
+if(r.error){ mineMemState="error"; renderMineMemories(); return; }
 mineMemories=r.data||[];
+mineMemState="ok";
 renderMineMemories();
-});
+},function(){ mineMemState="error"; renderMineMemories(); });
 }
 function renderMineMemories(){
-var panel=$("mpanel-overview"); if(!panel) return;
+var panel=$("mpanel-overview");
+if(!panel){ if(mineCur) setTimeout(renderMineMemories,600); return; }
 var box=$("mineMemBox");
 if(!box){
 box=document.createElement("div"); box.id="mineMemBox";
 var h=document.createElement("p"); h.className="bz-sectitle"; h.id="mineMemTitle"; h.style.marginTop="18px"; box.appendChild(h);
+var hint=document.createElement("p"); hint.className="bz-note"; hint.id="mineMemHint"; box.appendChild(hint);
 var list=document.createElement("div"); list.id="mineMemList"; box.appendChild(list);
+var crow=document.createElement("div"); crow.className="drawbar"; crow.id="mineMemClearRow"; crow.hidden=true;
+var cb=document.createElement("button"); cb.type="button"; cb.className="btn"; cb.id="mineMemClearBtn"; crow.appendChild(cb);
+box.appendChild(crow);
 panel.appendChild(box);
 }
 var t=UMT();
 var title=$("mineMemTitle"); if(title) title.textContent=t.mineMemTitle;
+var hintEl=$("mineMemHint"); if(hintEl) hintEl.textContent=t.mineMemHint||"";
 var list=$("mineMemList"); if(!list) return;
 list.innerHTML="";
-if(!mineMemories.length){
-var e=document.createElement("p"); e.className="bz-note"; e.textContent=t.mineMemEmpty; list.appendChild(e); return;
+var clearRow=$("mineMemClearRow"), clearBtn=$("mineMemClearBtn");
+if(clearRow) clearRow.hidden=!(mineMemState==="ok"&&mineMemories.length);
+if(clearBtn){
+clearBtn.textContent=mineMemClearArm?t.mineMemClearSure:t.mineMemClear;
+clearBtn.onclick=function(){
+if(!sb||!mineUser) return;
+if(!mineMemClearArm){ mineMemClearArm=true; clearBtn.textContent=t.mineMemClearSure; return; }
+mineMemClearArm=false;
+sb.from("mentor_memories").delete().eq("user_id",mineUser.id).then(function(r){
+if(r.error){ toast(t.actionFailed); renderMineMemories(); return; }
+mineMemories=[]; mineMemState="ok"; toast(t.mineMemCleared); renderMineMemories();
+},function(){ toast(t.actionFailed); renderMineMemories(); });
+};
+}
+if(mineMemState==="loading"||mineMemState==="error"||!mineMemories.length){
+var e=document.createElement("p"); e.className="bz-note";
+e.textContent=mineMemState==="loading"?t.mineMemLoading:(mineMemState==="error"?t.mineMemUnavailable:t.mineMemEmpty);
+list.appendChild(e); return;
 }
 mineMemories.forEach(function(m){
 var div=document.createElement("div"); div.className="mine-row"; div.style.cursor="default";
 var tt=document.createElement("span"); tt.className="mr-title"; tt.style.fontWeight="500"; tt.textContent=m.content||""; div.appendChild(tt);
-if(m.kind){ var kd=document.createElement("span"); kd.className="mr-date"; kd.textContent=m.kind; div.appendChild(kd); }
+var metaBits=[];
+if(m.kind) metaBits.push((t.mineMemKind&&t.mineMemKind[m.kind])||m.kind);
+if(m.created_at) metaBits.push(fmtDate(m.created_at));
+if(metaBits.length){ var kd=document.createElement("span"); kd.className="mr-date"; kd.textContent=metaBits.join(" · "); div.appendChild(kd); }
 var del=document.createElement("button"); del.type="button"; del.className="mr-del"; del.textContent=t.del;
-del.addEventListener("click",function(ev){ ev.stopPropagation(); sb.from("mentor_memories").delete().eq("id",m.id).then(function(r){ if(r.error){ toast(t.actionFailed); return; } toast(t.deleted); loadMemories(); }); });
+del.addEventListener("click",function(ev){ ev.stopPropagation(); if(!sb||!mineUser) return;
+sb.from("mentor_memories").delete().eq("id",m.id).eq("user_id",mineUser.id).then(function(r){
+if(r.error){ toast(t.actionFailed); return; } toast(t.deleted); loadMemories();
+},function(){ toast(t.actionFailed); }); });
 div.appendChild(del);
 list.appendChild(div);
 });
@@ -6071,7 +6249,12 @@ if(!text){ toast(t.noResult); return; }
 var chatTxt=chatTranscript(item.log);
 if(chatTxt) text=text+"\n\n"+t.chatHead+"\n"+chatTxt;
 if(!mineUser){ toast(t.needLogin); setMode("mine"); window.scrollTo({top:0,behavior:"smooth"}); return; }
-sb.from("saved_readings").insert({user_id:mineUser.id,title:item.title(),data:{tool:tool,text:text}}).then(function(r){
+var sdata={tool:tool,text:text};
+try{ var en=window.__emberChartEnrich?window.__emberChartEnrich(tool):null;
+if(en){ sdata.meta=en.meta; sdata.core_anchors=en.core_anchors; }
+if(tool==="bazi"&&typeof bzChartPayload==="function") sdata.payload=bzChartPayload();
+}catch(e){}
+sb.from("saved_readings").insert({user_id:mineUser.id,title:item.title(),data:sdata}).then(function(r){
 if(r.error){ toast(t.actionFailed); return; }
 trimReadings();
 toast(t.saved);
@@ -6222,7 +6405,7 @@ toast(t.resetDone);
 if($("minePass")) $("minePass").addEventListener("keydown",function(e){ if(e.key==="Enter") doLogin(); });
 if($("mineLogoutBtn")) $("mineLogoutBtn").addEventListener("click",function(){
 if(!sb) return;
-sb.auth.signOut().then(function(){ mineProfile=null; mineRows=[]; mineMemories=[]; renderMineMemories(); authErr(""); });
+sb.auth.signOut().then(function(){ mineProfile=null; mineRows=[]; mineMemories=[]; mineMemState="idle"; mineMemClearArm=false; renderMineMemories(); authErr(""); });
 });
 /* ---------- 改密码：登录状态下直接改，成功后下次登录用新密码 ---------- */
 if($("minePassBtn")) $("minePassBtn").addEventListener("click",function(){
@@ -6360,6 +6543,7 @@ set("subNameM",t.planM); set("subPerM",t.perM); set("subNoteM",t.noteM);
 set("subNameQ",t.planQ); set("subPerQ",t.perQ); set("subNoteQ",t.noteQ);
 set("subNameY",t.planY); set("subPerY",t.perY); set("subNoteY",t.noteY);
 set("subBestTag",t.bestTag);
+set("subSceneM",t.sceneM); set("subSceneQ",t.sceneQ); set("subSceneY",t.sceneY); set("subTrust",t.trust);
 set("subCmp1",t.cmp1); set("subCmp2",t.cmp2); set("subCmp3",t.cmp3);
 renderSub();
 set("mineBackBtn",t.back);
@@ -6584,10 +6768,10 @@ mineTitle:"导师",mineDesc:"Ember 记得你的盘和你说过的事。",mineBtn
 arcTitle:"导师眼中的你",arcBirth:"出生信息",arcCharts:"保存的盘",arcFacts:"你说过的事",arcNoBirth:"还没有保存出生信息——在「我的」里填一次，排盘会自动带入。",arcNoCharts:"还没有保存的盘。排完盘会自动存到这里。",arcNoFacts:"还没有。你在这里说过的事，会记在这一栏。",del:"删除",
 nowChart:function(n){return "正在聊：你的"+n+"盘";},noChart:"直接和 Ember 聊就可以。排了盘，她会结合你的盘一起看。",chartSoft:"想聊得更具体的话，带一张盘给我，我按它的体系陪你看。",switchHint:"切换正在聊的盘：",
 ph:"想问什么，直接打字…",send:"发送",thinking:"正在回复…",wait:"还在回复中，这次有点慢，别关页面，再等一下…",
-left:function(n){return "今日还剩 "+n+"/5 句";},leftNone:"今天先聊到这里，明天零点后继续。",premiumLeft:"会员 · 导师对话不限句数",
-limitMem:function(m){return "导师还记得你上次说的——「"+m+"」。今天先聊到这里，明天零点后我们接着聊。成为会员后，Ember 可以一直陪你聊，也会把你说的长期记进档案。";},
-limitGen:"导师还记得你上次说的那些事。今天先聊到这里，明天零点后我们接着聊。成为会员后，Ember 可以一直陪你聊，也会把你说的长期记进档案。",
-upTitle:"升级会员，和 Ember 继续聊",upBtn:"去订阅",
+left:function(n){return "今日还剩 "+n+"/5 句";},leftNone:"今天先到这里，明天零点后接着这个话题聊。",premiumLeft:"会员 · 导师对话不限句数",
+limitMem:function(m){return "导师还记得你上次说的——「"+m+"」。今天的免费句数用完了，但这个话题还没聊完——结合你的大运（dasha）与行运（transit）还能往下看。升级会员后可以和 Ember 无限聊，她也会把你说的长期记进档案（订阅即将开通，可先看方案）；不着急的话，明天零点后回来，我们接着这一句聊。";},
+limitGen:"导师还记得你上次说的那些事。今天的免费句数用完了，但这个话题还没聊完——结合你的大运（dasha）与行运（transit）还能往下看。升级会员后可以和 Ember 无限聊，她也会把你说的长期记进档案（订阅即将开通，可先看方案）；不着急的话，明天零点后回来，我们接着这一句聊。",
+upTitle:"升级会员，无限继续聊（订阅即将开通）",upBtn:"看方案",
 welcome:"我是 Ember，EMBERMOON 的 AI 导师。你排的每一张盘我都看得到，我会按它自己的体系陪你聊；你说过的事，我会记进你的档案。",
 lifeQ:"在继续之前，我想多了解你一点：\n1）你现在最关心的是什么？\n2）你最近在做什么决定？\n3）这件事里，最让你放不下的是什么？\n想到什么说什么就好，我会记进你的档案。",
 lifeAck:"记下了，已经放进你的档案。以后聊起相关的事，我会记得这些。",
@@ -6608,10 +6792,10 @@ mineTitle:"Mentor",mineDesc:"Ember remembers your charts and what you have share
 arcTitle:"You, as Ember sees you",arcBirth:"Birth details",arcCharts:"Saved charts",arcFacts:"Things you have told Ember",arcNoBirth:"No birth details saved yet — add them once under “My” and charts will fill them in automatically.",arcNoCharts:"No saved charts yet. Charts you cast are saved here automatically.",arcNoFacts:"Nothing yet. What you share here will be kept in this section.",del:"Delete",
 nowChart:function(n){return "Discussing: your "+n+" chart";},noChart:"Just chat with Ember. Cast a chart and she will read it with you.",chartSoft:"If you want to go deeper on something specific, bring me a chart and I'll read it in its own system.",switchHint:"Switch the chart under discussion:",
 ph:"Ask anything — just type…",send:"Send",thinking:"Replying…",wait:"Still replying — this one is slow. Hang on a little longer…",
-left:function(n){return n+"/5 messages left today";},leftNone:"That is all for today — we continue after midnight.",premiumLeft:"Member · unlimited mentor messages",
-limitMem:function(m){return "Ember still remembers what you said last time — “"+m+"”. Let us pause here today and continue after midnight. As a member, Ember can keep talking with you and keeps what you share in your long-term archive.";},
-limitGen:"Ember still remembers what you shared last time. Let us pause here today and continue after midnight. As a member, Ember can keep talking with you and keeps what you share in your long-term archive.",
-upTitle:"Upgrade to keep talking with Ember",upBtn:"See plans",
+left:function(n){return n+"/5 messages left today";},leftNone:"That is all for today — we pick this thread up again after midnight.",premiumLeft:"Member · unlimited mentor messages",
+limitMem:function(m){return "Ember still remembers what you said last time — “"+m+"”. Today's free messages are used up, but this thread isn't finished — there's more to see in it through your dasha and current transits. As a member you can chat with Ember without limits, and she keeps what you share in your long-term archive (subscriptions opening soon — see the plans). If it can wait, come back tomorrow after midnight and we'll pick up right here.";},
+limitGen:"Ember still remembers what you shared last time. Today's free messages are used up, but this thread isn't finished — there's more to see in it through your dasha and current transits. As a member you can chat with Ember without limits, and she keeps what you share in your long-term archive (subscriptions opening soon — see the plans). If it can wait, come back tomorrow after midnight and we'll pick up right here.",
+upTitle:"Upgrade for unlimited chat — subscriptions opening soon",upBtn:"See plans",
 welcome:"I am Ember, EMBERMOON's AI mentor. Bring me any chart and I will talk it through in that chart's own system; what you tell me goes into your archive.",
 lifeQ:"Before we go on, I would like to know you a little better:\n1) What is on your mind most right now?\n2) What decision are you in the middle of?\n3) In all of this, what is the part you cannot let go of?\nSay whatever comes to mind — I will keep it in your archive.",
 lifeAck:"Noted, and saved to your archive. When related things come up, I will remember this.",
@@ -6632,10 +6816,10 @@ mineTitle:"Mentor",mineDesc:"Ember recuerda tus cartas y lo que le has contado."
 arcTitle:"Cómo te ve Ember",arcBirth:"Datos de nacimiento",arcCharts:"Cartas guardadas",arcFacts:"Lo que le has contado",arcNoBirth:"Aún no hay datos de nacimiento guardados: añádelos una vez en «Mi cuenta» y las cartas los usarán automáticamente.",arcNoCharts:"Aún no has traído ninguna carta a Ember. Levanta una y toca «Llevar a Ember» al final del resultado.",arcNoFacts:"Todavía nada. Lo que compartas aquí quedará en esta sección.",del:"Eliminar",
 nowChart:function(n){return "Hablando de: tu carta de "+n;},noChart:"Habla con Ember directamente. Si levantas una carta, la leerá contigo.",chartSoft:"Si quieres profundizar en algo concreto, tráeme una carta y la leeremos en su propio sistema.",switchHint:"Cambiar la carta en discusión:",
 ph:"Pregunta lo que quieras…",send:"Enviar",thinking:"Respondiendo…",wait:"Sigo respondiendo, esta vez va lento. Espera un poco más…",
-left:function(n){return "Te quedan "+n+"/5 mensajes hoy";},leftNone:"Por hoy es todo; seguimos después de medianoche.",premiumLeft:"Miembro · mensajes ilimitados con Ember",
-limitMem:function(m){return "Ember aún recuerda lo que dijiste la última vez: «"+m+"». Pausemos por hoy y seguimos después de medianoche. Como miembro, Ember puede seguir hablando contigo y guarda lo que compartes en tu archivo a largo plazo.";},
-limitGen:"Ember aún recuerda lo que compartiste la última vez. Pausemos por hoy y seguimos después de medianoche. Como miembro, Ember puede seguir hablando contigo y guarda lo que compartes en tu archivo a largo plazo.",
-upTitle:"Hazte miembro para seguir con Ember",upBtn:"Ver planes",
+left:function(n){return "Te quedan "+n+"/5 mensajes hoy";},leftNone:"Por hoy es todo; retomamos este tema después de medianoche.",premiumLeft:"Miembro · mensajes ilimitados con Ember",
+limitMem:function(m){return "Ember aún recuerda lo que dijiste la última vez: «"+m+"». Se acabaron los mensajes gratuitos de hoy, pero este tema no ha terminado: aún hay más que ver en tu dasha y tus tránsitos actuales. Como miembro podrás hablar con Ember sin límite, y guardará lo que compartas en tu archivo a largo plazo (suscripción muy pronto: mira los planes). Si puede esperar, vuelve mañana después de medianoche y seguimos justo aquí.";},
+limitGen:"Ember aún recuerda lo que compartiste la última vez. Se acabaron los mensajes gratuitos de hoy, pero este tema no ha terminado: aún hay más que ver en tu dasha y tus tránsitos actuales. Como miembro podrás hablar con Ember sin límite, y guardará lo que compartas en tu archivo a largo plazo (suscripción muy pronto: mira los planes). Si puede esperar, vuelve mañana después de medianoche y seguimos justo aquí.",
+upTitle:"Hazte miembro para chatear sin límite: suscripción muy pronto",upBtn:"Ver planes",
 welcome:"Soy Ember, el mentor de IA de EMBERMOON. Tráeme cualquier carta y la hablaremos en su propio sistema; lo que me cuentes irá a tu archivo.",
 lifeQ:"Antes de seguir, quiero conocerte un poco mejor:\n1) ¿Qué es lo que más te preocupa ahora?\n2) ¿Qué decisión estás tomando?\n3) De todo eso, ¿qué es lo que no puedes soltar?\nDi lo que te venga a la mente; lo guardaré en tu archivo.",
 lifeAck:"Anotado y guardado en tu archivo. Cuando surjan temas relacionados, lo recordaré.",
@@ -6701,7 +6885,7 @@ var item=null; TOOLS.forEach(function(x){ if(x.tool===tool) item=x; });
 if(!item) return;
 var text=""; try{ text=item.get()||""; }catch(e){}
 if(!text) return;
-var chart={tool:tool,text:text,title:chartTitle(tool)};
+var chart=captureEnrich({tool:tool,text:text,title:chartTitle(tool)});
 if(!E.user){
 E.pendingBring=chart;
 setMode("mine"); window.scrollTo({top:0,behavior:"smooth"});
@@ -6717,6 +6901,13 @@ enterMentor();
 saveChart(chart);
 emberOpen(chart);
 }
+/* Capture meta/core_anchors (and the structured bazi payload) at attach
+   time, so a saved/older chart never inherits anchors from a newer cast. */
+function captureEnrich(chart){
+try{ chart.enrich=window.__emberChartEnrich?window.__emberChartEnrich(chart.tool):null; }catch(e){ chart.enrich=null; }
+if(chart.tool==="bazi"&&typeof bzChartPayload==="function"){ try{ chart.payload=bzChartPayload(); }catch(e){ chart.payload=null; } }
+return chart;
+}
 function attachChart(chart){
 E.charts[chart.tool]=chart;
 E.active=chart.tool;
@@ -6727,7 +6918,10 @@ var dup=false;
 E.savedRows.forEach(function(r){ if(r.data&&r.data.tool===chart.tool&&r.data.text===chart.text) dup=true; });
 if(dup){ chart.saved=true; return; }
 /* 新盘自动存入 saved_readings（与手动保存同一张表，上限 50 条自动删最旧） */
-E.sb.from("saved_readings").insert({user_id:E.user.id,title:chart.title,data:{tool:chart.tool,text:chart.text}}).then(function(r){
+var sdata={tool:chart.tool,text:chart.text};
+if(chart.enrich){ sdata.meta=chart.enrich.meta; sdata.core_anchors=chart.enrich.core_anchors; }
+if(chart.payload) sdata.payload=chart.payload;
+E.sb.from("saved_readings").insert({user_id:E.user.id,title:chart.title,data:sdata}).then(function(r){
 if(r.error) return;
 chart.saved=true;
 E.sb.from("saved_readings").select("id,created_at").eq("user_id",E.user.id).order("created_at",{ascending:false}).then(function(q){
@@ -6916,8 +7110,9 @@ log.appendChild(pend);
 var waitNote=setTimeout(function(){ if(pend.parentNode) pend.textContent=t.wait; },15000);
 var jobs=targets.map(function(tool){
 var chart=E.charts[tool];
-var obj=null;
-if(tool==="bazi"&&typeof bzChartPayload==="function"){ try{ obj=bzChartPayload(); }catch(e){ obj=null; } }
+var obj=chart.payload||null;
+if(!obj&&chart.enrich) obj={text:chart.text,meta:chart.enrich.meta,core_anchors:chart.enrich.core_anchors};
+if(!obj&&tool==="bazi"&&typeof bzChartPayload==="function"&&typeof bzCopyText!=="undefined"&&chart.text===bzCopyText){ try{ obj=bzChartPayload(); }catch(e){ obj=null; } }
 return callBackend(tool,chart.text,obj,q,history).then(function(text){ return {tool:tool,text:text}; }).catch(function(){ return {tool:tool,text:null}; });
 });
 Promise.all(jobs).then(function(results){
@@ -7003,7 +7198,9 @@ var s1=document.createElement("span"); s1.textContent=r.title||""; row.appendChi
 var s2=document.createElement("span"); s2.className="ms-date"; s2.textContent=r.created_at?new Date(r.created_at).toLocaleDateString():""; row.appendChild(s2);
 row.addEventListener("click",function(){
 if(!r.data||!r.data.text) return;
-var chart={tool:tool||"bazi",text:r.data.text,title:r.title||chartTitle(tool||"bazi"),saved:true};
+var chart={tool:tool||"bazi",text:r.data.text,title:r.title||chartTitle(tool||"bazi"),saved:true,
+enrich:r.data.meta?{meta:r.data.meta,core_anchors:r.data.core_anchors||null}:null,
+payload:r.data.payload||null};
 attachChart(chart);
 E.greetedKey=chartKey(chart);
 renderMentor();
@@ -7046,7 +7243,7 @@ var text=""; try{ text=item.get()||""; }catch(e){}
 if(!text) return;
 var cur=E.charts[item.tool];
 if(cur&&cur.text===text) return;
-var chart={tool:item.tool,text:text,title:chartTitle(item.tool)};
+var chart=captureEnrich({tool:item.tool,text:text,title:chartTitle(item.tool)});
 attachChart(chart);
 if(E.user) saveChart(chart);
 });
@@ -7226,7 +7423,7 @@ styles:[["western","西方星座"],["chinese","中国传统（八字、卦）"],
 recWhy:{self:"先看一张完整的你：本命盘把性格、天赋和人生主题一次摊开。",selfBazi:"八字从日主和五行看你的底色与天赋，适合长期了解自己。",selfVedic:"印占本命盘看上升与九曜，适合从另一个传统认识自己。",fortune:"行运看的是这段时间什么在被触发，正对“最近怎么样”。",fortuneBazi:"八字结合大运流年看近期节奏，适合问一段时间的变化。",fortuneVedic:"印占大运看你正走哪一步运，适合问近期阶段主题。",love:"合盘把两个人的盘叠在一起看互动，比单盘更对题。",loveBazi:"八字合看两个人的五行互补与冲突点。",loveVedic:"印占本命盘先看你自己的感情模式。",person:"合盘专为“两个人”而设，直接看你们的互动与卡点。",specific:"具体问题用塔罗最直接：一事一问，牌面给方向。",specificLiuyao:"六爻也是一事一问：摇卦看这件事的应期与吉凶，适合想换个角度再看同一个问题。",newbie:"先看手册新手篇，十分钟弄懂每个系统在看什么，再选不迟。",newbieTarot:"塔罗不用填出生信息，抽一张牌就能先感受一下占卜是怎么回事。"},
 goBtn:"就用这个",swap:"换一个",youChose:"你选的是：",nowViewing:"现在带你看：",guidePrompt:{self:"我想先了解自己的性格和天赋，从哪里看起？",fortune:"我最近一段时间的运势重点是什么？",love:"我想看看这段感情的互动模式。",person:"我想看看我和这个人的互动与卡点。",specific:"",newbie:""},
 tabs:["概览","命盘档案","订阅","账号"],recent:"最近记录",recentNone:"还没有保存的记录。排完盘会自动存到这里。",goChart:"去排盘",filters:["全部","东玄","西占","印占","塔罗"],
-subDisc:"价格与周期：月度 $9.99/月 · 季度 $24.99/季 · 年度 $79.99/年（折合约 $6.67/月）。订阅按所选周期自动续费，付款由 Stripe 处理；可随时在本页在线取消，取消后当前周期内仍可使用，到期不再扣费。",cancelBtn:"取消订阅",cancelFree:"你现在是免费版，没有正在续费的订阅。",cancelPro:"订阅由 Stripe 管理；当前 Stripe 还没开通，暂时无法在线取消，开通后本入口会直接打开账单门户。",
+subDisc:"价格与周期：月度 $9.99/月 · 季度 $24.99/季 · 年度 $79.99/年（折合约 $6.67/月，约 $0.22/天）。订阅开通后按所选周期自动续费，付款由 Stripe 安全处理；可随时在本页在线取消，取消后当前周期内仍可使用，到期不再扣费。出生信息与对话只用于你的个人解读。",cancelBtn:"取消订阅",cancelFree:"你现在是免费版，没有正在续费的订阅。",cancelPro:"订阅由 Stripe 管理；当前 Stripe 还没开通，暂时无法在线取消，开通后本入口会直接打开账单门户。",
 acctLang:"界面语言",acctLangNote:"点页面右上角可切换 中文 / English / Español",authNote:"登录后可以保存记录、使用导师 Ember——导师会记住你的盘和你说过的事。排盘工具不需要登录也能用。",detailMentor:"带去和导师继续聊",
 recqTitle:"推荐问题 · 点一个直接问导师",recqNote:"和导师页是同一个 Ember、同一段对话，共用每天 5 句。盘已经自动挂上了，直接问。",arcHint:"合盘的对象不用单独建档：在合盘工具里填对方的出生信息排盘，Ember 会自动看到，按合盘接着聊。你在对话里说过的事会记进上面的档案，每条都能删除。",picksTitle:"手册精选",
 toolNames:{westernNatal:"西占 · 本命盘",westernSyn:"西占 · 合盘",westernTra:"西占 · 行运",bazi:"八字",vedic:"印占 · 本命盘",vedicDasha:"印占 · 大运",tarot:"塔罗",liuyao:"六爻",learn:"手册 · 新手篇"}},
@@ -7236,7 +7433,7 @@ styles:[["western","Western astrology"],["chinese","Chinese tradition (BaZi, hex
 recWhy:{self:"Start with the whole picture of you: a natal chart lays out character, talents and life themes at once.",selfBazi:"BaZi reads your core and talents from the day master and five elements — good for long-term self-knowledge.",selfVedic:"A Vedic natal chart reads your rising sign and nine grahas — another tradition's view of you.",fortune:"Transits show what is being triggered right now — exactly 'how are things lately'.",fortuneBazi:"BaZi with luck pillars and the current year reads your near-term rhythm.",fortuneVedic:"Vedic dasha shows which life period you are walking through now.",love:"Synastry overlays two charts to read the interaction — more on-topic than a single chart.",loveBazi:"BaZi compares two people's elemental fit and friction points.",loveVedic:"A Vedic natal chart first shows your own pattern in love.",person:"Synastry is built for two people: your interaction and sticking points, directly.",specific:"For one concrete question, tarot is most direct: one question, one spread, a direction.",specificLiuyao:"Liu Yao also answers one question at a time: cast the coins to read timing and outcome — a second angle on the same question.",newbie:"Start with the beginner's guide — ten minutes to see what each system does, then choose.",newbieTarot:"Tarot needs no birth details — draw a card and get a first feel for how a reading works."},
 goBtn:"Use this one",swap:"Try another",youChose:"You chose: ",nowViewing:"Now viewing: ",guidePrompt:{self:"I want to understand my character and talents — where do we start?",fortune:"What is the focus of my luck in the near term?",love:"I want to look at the interaction pattern in this relationship.",person:"I want to look at how this person and I interact, and where we get stuck.",specific:"",newbie:""},
 tabs:["Overview","Charts","Subscription","Account"],recent:"Recent records",recentNone:"No saved records yet. After casting a chart, tap “Bring to Ember” and it will be saved here.",goChart:"Cast a chart",filters:["All","Chinese","Western","Vedic","Tarot"],
-subDisc:"Prices & periods: $9.99/month · $24.99/quarter · $79.99/year (about $6.67/month). Subscriptions renew automatically for the chosen period and are processed by Stripe. You can cancel online on this page at any time; access continues until the end of the current period, with no further charges.",cancelBtn:"Cancel subscription",cancelFree:"You are on the free plan — there is no renewing subscription to cancel.",cancelPro:"Subscriptions are managed by Stripe; Stripe is not open yet, so online cancellation is not available for now.",
+subDisc:"Prices & periods: $9.99/month · $24.99/quarter · $79.99/year (about $6.67/month, about $0.22/day). Once open, subscriptions renew automatically for the chosen period, with secure payment via Stripe. You can cancel online on this page at any time; access continues until the end of the current period, with no further charges. Your birth details and conversations are used only for your personal reading.",cancelBtn:"Cancel subscription",cancelFree:"You are on the free plan — there is no renewing subscription to cancel.",cancelPro:"Subscriptions are managed by Stripe; Stripe is not open yet, so online cancellation is not available for now.",
 acctLang:"Interface language",acctLangNote:"Use the switcher at the top right: 中文 / English / Español",authNote:"Sign in to save records and use Ember, your mentor — Ember remembers your charts and what you have shared. Chart tools work without an account.",detailMentor:"Continue with Ember",
 recqTitle:"Suggested questions · tap one to ask Ember",recqNote:"This is the same Ember and the same conversation as the mentor page, sharing the 5 free messages a day. You can also tap “Bring to Ember” below any result.",arcHint:"You do not need a separate profile for a synastry partner: enter their birth details in the synastry tool, cast the chart, then tap “Bring to Ember”. Things you say in conversation are kept in the archive above, and each item can be deleted.",picksTitle:"From the guide",
 toolNames:{westernNatal:"Western · Natal Chart",westernSyn:"Western · Synastry",westernTra:"Western · Transits",bazi:"BaZi",vedic:"Vedic · Natal Chart",vedicDasha:"Vedic · Dasha",tarot:"Tarot",liuyao:"Liu Yao",learn:"Guide · Beginner's Chapter"}},
@@ -7246,7 +7443,7 @@ styles:[["western","Astrología occidental"],["chinese","Tradición china (BaZi,
 recWhy:{self:"Empieza con tu retrato completo: la carta natal muestra carácter, talentos y temas de vida a la vez.",selfBazi:"El BaZi lee tu base y tus talentos desde el maestro del día y los cinco elementos.",selfVedic:"La carta natal védica lee tu ascendente y los nueve grahas: otra mirada sobre ti.",fortune:"Los tránsitos muestran qué se está activando ahora: justo «cómo va todo últimamente».",fortuneBazi:"El BaZi con ciclos de suerte y el año actual lee tu ritmo a corto plazo.",fortuneVedic:"El dasha védico muestra qué etapa de vida estás atravesando.",love:"La sinastría superpone dos cartas para leer la interacción: más al tema que una sola carta.",loveBazi:"El BaZi compara el encaje elemental y los puntos de fricción entre dos personas.",loveVedic:"La carta natal védica muestra primero tu propio patrón en el amor.",person:"La sinastría está hecha para dos personas: vuestra interacción y vuestros bloqueos, directamente.",specific:"Para una pregunta concreta, el tarot es lo más directo: una pregunta, una tirada, una dirección.",specificLiuyao:"Liu Yao también responde una pregunta a la vez: lanza las monedas para leer el momento y el resultado, otro ángulo sobre la misma pregunta.",newbie:"Empieza por la guía para principiantes: diez minutos para ver qué hace cada sistema.",newbieTarot:"El tarot no pide datos de nacimiento: saca una carta y siente cómo funciona una lectura."},
 goBtn:"Usar este",swap:"Probar otro",youChose:"Elegiste: ",nowViewing:"Ahora verás: ",guidePrompt:{self:"Quiero entender mi carácter y mis talentos, ¿por dónde empezamos?",fortune:"¿Cuál es el foco de mi suerte en el futuro cercano?",love:"Quiero ver el patrón de interacción en esta relación.",person:"Quiero ver cómo interactuamos esta persona y yo, y dónde nos atascamos.",specific:"",newbie:""},
 tabs:["Resumen","Cartas","Suscripción","Cuenta"],recent:"Registros recientes",recentNone:"Aún no hay registros guardados. Tras levantar una carta, toca «Llevar a Ember» y se guardará aquí.",goChart:"Levantar una carta",filters:["Todo","China","Occidental","Védica","Tarot"],
-subDisc:"Precios y periodos: $9.99/mes · $24.99/trimestre · $79.99/año (unos $6.67/mes). La suscripción se renueva automáticamente por el periodo elegido y los pagos los procesa Stripe. Puedes cancelarla en línea en esta página en cualquier momento; el acceso continúa hasta el final del periodo en curso, sin más cargos.",cancelBtn:"Cancelar suscripción",cancelFree:"Estás en el plan gratuito: no hay ninguna suscripción en renovación que cancelar.",cancelPro:"Las suscripciones las gestiona Stripe; Stripe aún no está abierto, así que la cancelación en línea no está disponible por ahora.",
+subDisc:"Precios y periodos: $9.99/mes · $24.99/trimestre · $79.99/año (unos $6.67/mes, unos $0.22/día). Cuando se abra, la suscripción se renovará automáticamente por el periodo elegido, con pago seguro mediante Stripe. Puedes cancelarla en línea en esta página en cualquier momento; el acceso continúa hasta el final del periodo en curso, sin más cargos. Tus datos de nacimiento y conversaciones se usan solo para tu lectura personal.",cancelBtn:"Cancelar suscripción",cancelFree:"Estás en el plan gratuito: no hay ninguna suscripción en renovación que cancelar.",cancelPro:"Las suscripciones las gestiona Stripe; Stripe aún no está abierto, así que la cancelación en línea no está disponible por ahora.",
 acctLang:"Idioma de la interfaz",acctLangNote:"Usa el selector de arriba a la derecha: 中文 / English / Español",authNote:"Inicia sesión para guardar registros y usar a Ember, tu mentor: Ember recuerda tus cartas y lo que le has contado. Las herramientas de cartas funcionan sin cuenta.",detailMentor:"Seguir con Ember",
 recqTitle:"Preguntas sugeridas · toca una para preguntar a Ember",recqNote:"Es el mismo Ember y la misma conversación que la página del mentor, con los mismos 5 mensajes gratuitos al día. También puedes tocar «Llevar a Ember» bajo cualquier resultado.",arcHint:"No necesitas un perfil aparte para la otra persona de una sinastría: introduce sus datos de nacimiento en la herramienta de sinastría, levanta la carta y toca «Llevar a Ember». Lo que digas en la conversación se guarda en el archivo de arriba, y cada elemento se puede eliminar.",picksTitle:"De la guía",
 toolNames:{westernNatal:"Occidental · Carta Natal",westernSyn:"Occidental · Sinastría",westernTra:"Occidental · Tránsitos",bazi:"BaZi",vedic:"Védica · Carta Natal",vedicDasha:"Védica · Dasha",tarot:"Tarot",liuyao:"Liu Yao",learn:"Guía · Capítulo inicial"}}
@@ -7592,6 +7789,27 @@ function applyHash(){
 window.addEventListener("hashchange",applyHash);
 window.addEventListener("popstate",applyHash);
 if(location.hash&&location.hash!=="#/") applyHash();
+})();
+</script>
+<script>
+/* 高级设置 / 算法说明折叠标题三语：正文仍由各工具原有文案函数按 id 填充，字段 id 与 handler 不变 */
+(function(){
+var ADV={zh:"高级设置（经纬度 / 时区偏移，选城市后自动填）",en:"Advanced settings (latitude / longitude / UTC offset — auto-filled from city)",es:"Ajustes avanzados (latitud / longitud / desfase UTC; se completan con la ciudad)"};
+var ALGO={
+bzLocHint:{zh:"出生地校正说明：填城市自动换算时区与真太阳时",en:"Birthplace correction: a city sets time zone & true solar time automatically",es:"Corrección por lugar: la ciudad ajusta zona horaria y hora solar verdadera"},
+vedNote:{zh:"算法说明：Raman 恒星黄道 · 整宫制，出生时间越准越好",en:"How it's calculated: Raman sidereal zodiac · whole-sign houses; exact birth time matters",es:"Cómo se calcula: zodíaco sideral Raman · casas de signo entero; la hora exacta importa"},
+zwNote:{zh:"算法说明：按农历安星，时辰用当地钟表时间",en:"How it's calculated: stars placed by the lunar calendar; local clock hour",es:"Cómo se calcula: estrellas según el calendario lunar; hora local del reloj"},
+lyHint:{zh:"起卦说明：三枚铜钱摇六次，本卦看现状、变卦看走向",en:"How casting works: three coins, six throws — the present hexagram vs. where it leads",es:"Cómo se lanza: tres monedas, seis tiradas; hexagrama presente y hacia dónde va"},
+mhHint:{zh:"起卦说明：按所选方式定上下卦与动爻",en:"How casting works: the chosen method fixes the trigrams and moving line",es:"Cómo se lanza: el método elegido fija los trigramas y la línea móvil"},
+wNote:{zh:"算法说明：热带黄道 · 整宫制，含合盘 / 行运 / 太阳返照",en:"How it's calculated: tropical zodiac · whole-sign houses, incl. synastry / transits / solar return",es:"Cómo se calcula: zodíaco tropical · casas de signo entero, con sinastría / tránsitos / retorno solar"}
+};
+function applyFoldTexts(){
+var l=(typeof LANG!=="undefined"&&LANG)||"zh";
+document.querySelectorAll("[data-adv-summary]").forEach(function(e){ e.textContent=ADV[l]||ADV.zh; });
+document.querySelectorAll("[data-algo-summary]").forEach(function(e){ var m=ALGO[e.getAttribute("data-algo-summary")]; if(m) e.textContent=m[l]||m.zh; });
+}
+applyFoldTexts();
+document.querySelectorAll(".langbtn").forEach(function(b){ b.addEventListener("click",function(){ setTimeout(applyFoldTexts,0); }); });
 })();
 </script>
 </body>
